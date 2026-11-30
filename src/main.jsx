@@ -10,6 +10,7 @@ import News from "./pages/News/News";
 import Register from "./pages/Register/Register";
 import PageNotFound from "./pages/PageNotFound/PageNotFound";
 import PostPage from "./pages/PostPage/PostPage";
+import Profile from "./pages/Profile/Profile";
 import "./index.css";
 import CenteredLayout from "./layouts/CenteredLayout/CenteredLayout";
 
@@ -30,6 +31,7 @@ createRoot(document.getElementById("root")).render(
             </Route>
             <Route path="/noticias" element={<News />} />
             <Route path="/cadastro" element={<Register />} />
+            <Route path="/perfil/:userid" element ={<Profile/>} />
             <Route path="*" element={<PageNotFound />} />
           </Route>
         </Routes>

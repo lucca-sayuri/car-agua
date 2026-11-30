@@ -99,3 +99,16 @@
 .error {
     color: #c0392b;
 }
+
+.f-post-user a {
+    text-decoration: none;
+}
+
+.f-user-name {
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+.f-user-name:hover {
+    text-decoration: underline;
+}

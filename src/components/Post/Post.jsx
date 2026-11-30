@@ -11,7 +11,8 @@ export default function Post(props) {
                             <img src={props.pfp} alt={props.name} />
                         </figure>
                         <div className='post-user'>
-                            <p className='user-name'>{props.name}</p>
+                            {/* Aqui no link falta colocar a lógica pra mandar pro perfil do id do respectivo usuário */}
+                            <Link to={{pathname: `/perfil/4`}} state={{ props: props }}><p className='user-name'>{props.name}</p></Link>
                             <p className='user-email greyed-out'>{props.email}</p>
                         </div>
 

@@ -4,6 +4,7 @@ import { useParams } from 'react-router'
 import { useLocation, useNavigate } from 'react-router'
 import { FaArrowLeft } from "react-icons/fa6"
 import { fetchPostById } from '../../lib/posts'
+import { Link } from 'react-router'
 import './PostPage.css'
 
 export default function PostPage() {
@@ -79,7 +80,8 @@ export default function PostPage() {
                             <img src={data.pfp} alt={"pfp"} />
                         </figure>
                         <div className='f-post-user'>
-                            <p className='f-user-name'>{data.name}</p>
+                            {/* Aqui no link falta colocar a lógica pra mandar pro perfil do id do respectivo usuário */}
+                            <Link to="/perfil/4"><p className='f-user-name'>{data.name}</p></Link>
                             <p className='f-user-email greyed-out'>{data.email}</p>
                         </div>
                         <div className='f-date-time greyed-out'>
