@@ -17,6 +17,8 @@ export default function WriteArea({ pfp, onPostCreated }) {
     const [sending, setSending] = useState(false)
     const [errorMessage, setErrorMessage] = useState('')
     const fileInputRef = useRef(null)
+    const fileArea = useRef(null)
+    // (event) => setFile(event.target.files?.[0] ?? null)
 
     async function handleSubmit() {
         // quem não está logado não consegue postar, então manda pro login
@@ -43,22 +45,48 @@ export default function WriteArea({ pfp, onPostCreated }) {
         }
     }
 
+
+    function updatePreview() {
+        const curFiles = fileInputRef.current.files
+
+        if (curFiles.length != 0 && curFiles.length <= 4) {
+            console.log(curFiles)
+            const image = document.createElement("img")
+            const imgButton = document.createElement("button")
+            const imgDiv = document.createElement("div")
+
+            imgButton.className = "img-delete"
+            imgButton.addEventListener("click", () => {
+                imgButton.parentElement.remove()
+            })
+            imgDiv.className = "file-div"
+            image.className = "file-image"
+            image.src = URL.createObjectURL(curFiles[0])
+            fileArea.current.appendChild(imgDiv)
+            imgDiv.appendChild(image)
+            imgDiv.appendChild(imgButton)
+        }
+    }
+
     return (
         <>
             <div className='write-box'>
                 <div className='top-area'>
                     <figure className='write-pfp'>
-                        <img src={pfp} alt="Profile Picture"/>
+                        <img src={pfp} alt="Profile Picture" />
                     </figure>
 
                     <textarea name="mural-text" className='mural-text' placeholder='Comece a escrever no mural...' maxLength="300" value={text} onChange={(event) => setText(event.target.value)}></textarea>
                 </div>
+                <div className='file-preview' ref={fileArea}>
+
+                </div>
                 <div className='bottom-area'>
                     <div className='icons-area'>
-                        <input type="file" name="img-input" id='img-input' accept='.png, .jpg, .jpeg, .webp' ref={fileInputRef} onChange={(event) => setFile(event.target.files?.[0] ?? null)}/>
-                        <label htmlFor="img-input" className='img-button' title={file ? file.name : undefined}><IoMdImage/></label>
-                        <MdOutlineGifBox/>
-                        <HiOutlineEmojiHappy/>
+                        <input type="file" name="img-input" id='img-input' accept='.png, .jpg, .jpeg, .webp' ref={fileInputRef} onChange={updatePreview} />
+                        <label htmlFor="img-input" className='img-button' title={file ? file.name : undefined}><IoMdImage /></label>
+                        <MdOutlineGifBox />
+                        <HiOutlineEmojiHappy />
                     </div>
 
                     <button type="submit" className='post-button' onClick={handleSubmit} disabled={sending}>
