@@ -1,43 +1,33 @@
 import { useParams } from "react-router"
+import { useEffect, useState } from "react"
+import { fetchInfoTab } from "../../lib/infoContent"
 import './InfoText.css'
 
-export default function InfoText () {
-    let params = useParams()
-    let text = {title: "agua", desc: "sla"}
+export default function InfoText() {
+    const { infoTab } = useParams()
+    const [tab, setTab] = useState(null)
+    const [loading, setLoading] = useState(true)
+    const [err, setErr] = useState('')
 
-    switch (params.infoTab) {
-        case "agua":
-            text.title = "ÁGUA"
-            text.desc = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean nec mattis mi, eget porta tellus. Proin lobortis lacus at tempus porttitor. Sed imperdiet tristique auctor. Aliquam ornare, sem a euismod mollis, nisi nunc euismod magna, in gravida augue sem a lorem. Phasellus et turpis pellentesque, viverra lacus et, suscipit velit. Vestibulum tortor urna, volutpat ac rhoncus id, tristique sit amet diam. Curabitur at vestibulum purus. Sed maximus massa sagittis "
-            break;
-        
-        case "esgoto":
-            text.title = "ESGOTO"
-            text.desc = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean nec mattis mi, eget porta tellus. Proin lobortis lacus at tempus porttitor. Sed imperdiet tristique auctor. Aliquam ornare, sem a euismod mollis, nisi nunc euismod magna, in gravida augue sem a lorem. Phasellus et turpis pellentesque, viverra lacus et, suscipit velit. Vestibulum tortor urna, volutpat ac rhoncus id, tristique sit amet diam. Curabitur at vestibulum purus. Sed maximus massa sagittis "
-            break;
+    useEffect(() => {
+        if (!infoTab) return
+        let ignore = false
+        setLoading(true)
+        fetchInfoTab(infoTab)
+            .then(t => { if (!ignore) { setTab(t); setErr('') } })
+            .catch(e => { if (!ignore) setErr(e.message) })
+            .finally(() => { if (!ignore) setLoading(false) })
+        return () => { ignore = true }
+    }, [infoTab])
 
-        case "drenagem":
-            text.title = "DRENAGEM"
-            text.desc = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean nec mattis mi, eget porta tellus. Proin lobortis lacus at tempus porttitor. Sed imperdiet tristique auctor. Aliquam ornare, sem a euismod mollis, nisi nunc euismod magna, in gravida augue sem a lorem. Phasellus et turpis pellentesque, viverra lacus et, suscipit velit. Vestibulum tortor urna, volutpat ac rhoncus id, tristique sit amet diam. Curabitur at vestibulum purus. Sed maximus massa sagittis "
-            break;
-
-        case "residuos":
-            text.title = "RESÍDUOS"
-            text.desc = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean nec mattis mi, eget porta tellus. Proin lobortis lacus at tempus porttitor. Sed imperdiet tristique auctor. Aliquam ornare, sem a euismod mollis, nisi nunc euismod magna, in gravida augue sem a lorem. Phasellus et turpis pellentesque, viverra lacus et, suscipit velit. Vestibulum tortor urna, volutpat ac rhoncus id, tristique sit amet diam. Curabitur at vestibulum purus. Sed maximus massa sagittis "
-            break;
-    }
+    if (loading) return <div className="info-text-box"><p>Carregando…</p></div>
+    if (err || !tab) return <div className="info-text-box"><p>Conteúdo não encontrado.</p></div>
 
     return (
-        <>
-            <div className="info-text-box">
-                <h1>
-                    {text.title}
-                </h1>
-                <hr />
-                <p>
-                    {text.desc}
-                </p>
-            </div>
-        </>
+        <div className="info-text-box">
+            <h1>{tab.title}</h1>
+            <hr />
+            <p>{tab.description}</p>
+        </div>
     )
 }

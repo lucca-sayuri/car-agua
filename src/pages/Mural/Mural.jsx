@@ -44,6 +44,10 @@ export default function Mural() {
         }
     }, [search])
 
+    function handleDeleted(id) {
+        setPosts(current => current.filter(p => p.id !== id))
+    }
+
     function handleSearchChange(event) {
         const value = event.target.value
         setSearchInput(value)
@@ -102,6 +106,7 @@ export default function Mural() {
                                 text={post.text}
                                 image={post.image}
                                 id={post.id}
+                                onDeleted={handleDeleted}
                             />
                         ))}
                     </div>

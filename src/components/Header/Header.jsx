@@ -1,26 +1,32 @@
 import { NavLink } from "react-router"
+import { useAuth } from "../../context/AuthContext"
 import "./Header.css"
-function navLinkClass({ isActive }) {
-    return isActive ? "highlighted-nav-link" : ""   
-}   
 
+function navLinkClass({ isActive }) {
+    return isActive ? "highlighted-nav-link" : ""
+}
 
 export default function Header() {
-    return (
-        <>
-            <header>
-                <div className="logo">
-                    <NavLink to="/" id="logo-text">CarÁgua</NavLink>
-                </div>
+    const { user, isAuthenticated, profile } = useAuth()
 
-                <nav className="nav-bar">
-                    <NavLink to="/" className={navLinkClass}>Início</NavLink>
-                    <NavLink to="/info/agua" className={navLinkClass}>Saneamento</NavLink>
-                    <NavLink to="/noticias" className={navLinkClass}>Notícias</NavLink>
-                    <NavLink to="/mural" className={navLinkClass}>Mural</NavLink>
-                    <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
-                </nav>
-            </header>
-        </>
+    return (
+        <header>
+            <div className="logo">
+                <NavLink to="/" id="logo-text">CarÁgua</NavLink>
+            </div>
+
+            <nav className="nav-bar">
+                <NavLink to="/" className={navLinkClass}>Início</NavLink>
+                <NavLink to="/info/agua" className={navLinkClass}>Saneamento</NavLink>
+                <NavLink to="/noticias" className={navLinkClass}>Notícias</NavLink>
+                <NavLink to="/mural" className={navLinkClass}>Mural</NavLink>
+                {isAuthenticated
+                    ? <NavLink to={`/perfil/${user.id}`} className={navLinkClass}>
+                        {profile?.nome?.split(' ')[0] || 'Perfil'}
+                      </NavLink>
+                    : <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
+                }
+            </nav>
+        </header>
     )
 }

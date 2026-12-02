@@ -115,3 +115,12 @@ export async function createPost({ user, text, file }) {
 
     return mapPost(data)
 }
+
+export async function deletePost(id) {
+    const { error } = await supabase
+        .from('posts')
+        .delete()
+        .eq('id', Number(id))
+
+    if (error) throw error
+}
