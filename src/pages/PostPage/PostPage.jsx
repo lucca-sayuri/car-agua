@@ -81,7 +81,7 @@ export default function PostPage() {
                         </figure>
                         <div className='f-post-user'>
                             {/* Aqui no link falta colocar a lógica pra mandar pro perfil do id do respectivo usuário */}
-                            <Link to="/perfil/4"><p className='f-user-name'>{data.name}</p></Link>
+                            <p className='f-user-name'>{data.name}</p>
                             <p className='f-user-email greyed-out'>{data.email}</p>
                         </div>
                         <div className='f-date-time greyed-out'>

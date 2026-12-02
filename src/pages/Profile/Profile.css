@@ -6,9 +6,9 @@
 }
 
 .profile-picture {
-    height: 140px;
-    width: 140px;
-    border-radius: 180px;
+    height: 240px;
+    width: 240px;
+    border-radius: 320px;
     overflow: hidden;
 }
 
@@ -24,10 +24,12 @@
     display: flex;
     max-width: fit-content;
     border-radius: 10px;
-    padding: 30px 30px;
+    padding: 42px 42px;
     font-size: 20px;
     gap: 30px;
     color: var(--color-white);
+    gap: 60px;
+    flex-direction: column;
 }
 
 .profile-name {
@@ -37,4 +39,158 @@
 
 .profile-user {
     margin-bottom: 4px;
+}
+
+.pfp-div {
+    position: relative;
+}
+
+.pfp-edit-button {
+    border: none;
+    border-radius: 2px;
+    background-color: var(--color-cian);
+    color: var(--color-white);
+    padding: 4px 8px;
+    font-family: var(--font-dm);
+    cursor: pointer;
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pfp-edit-button:hover {
+    background-color: #428599;
+}
+
+#pfp-input {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    position: absolute;
+}
+
+.edit-profile {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-profile label {
+    font-family: var(--font-hanken);
+    font-weight: bold;
+    font-size: 18px;
+    margin-left: 8px;
+    margin-bottom: 6px;
+}
+
+.edit-profile input {
+    background-color: var(--color-cian);
+    border: none;
+    padding: 8px 12px;
+    color: var(--color-white);
+    border-radius: 999px;
+    font-family: var(--font-dm);
+    font-weight: normal;
+    outline: none;
+}
+
+.edit-profile input:focus {
+    background-color: #5dcbcd;
+    color: var(--color-slate);
+    outline-width: 2px;
+    outline-style: solid;
+    outline-color: var(--color-white);
+}
+
+.pop-up {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    background-color: var(--color-zure);
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    box-shadow: 2px 2px 20px 2px rgba(0,0,0,0.5);
+}
+
+.pop-up figure {
+    width: 320px;
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+}
+
+.new-pfp {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pfp-cutout {
+    width: 99%;
+    height: 99%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-width: 2px;
+    border-style: dashed;
+    border-color: var(--color-white);
+    border-radius: 999px;
+    box-shadow: 0px 0px 0px 999px black;
+    opacity: 0.5;
+}
+
+.close-popup {
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    color: var(--color-white);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 8px;
+    margin-bottom: 10px;
+}
+
+.new-pfp-title {
+    display: flex;
+    flex-direction: row;
+}
+
+.new-pfp-title h1 {
+    font-size: 18px;
+    font-weight: normal;
+    font-family: var(--font-dm);
+    width: fit-content;
+    color: var(--color-white);
+}
+
+.pop-up hr {
+    margin-bottom: 20px;
+    border-width: 1px;
+}
+
+.close-popup:hover {
+    color: #a1d6cb;
+}
+
+.confirm-button {
+    border-radius: 99px;
+    border: none;
+    background-color: #57cb97;
+    cursor: pointer;
+}
+
+.confirm-button:hover {
+    background-color: #3fa392;
+}
+
+.button-div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }

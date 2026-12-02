@@ -118,6 +118,11 @@
     top: 5px;
     border: none;
     border-radius: 999px;
+    color: var(--color-white);
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .file-div {

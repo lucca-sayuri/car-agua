@@ -62,6 +62,10 @@
     color: var(--color-slate)
 }
 
+.form-register input:focus::placeholder {
+    opacity: 0;
+}
+
 .form-register input::placeholder {
     color: #5dd2d4;
     font-weight: initial;

@@ -74,6 +74,10 @@
     color: var(--color-slate)
 }
 
+.form-login input:focus::placeholder {
+    opacity: 0;
+}
+
 .form-login input::placeholder {
     color: #5dd2d4;
     font-weight: initial;

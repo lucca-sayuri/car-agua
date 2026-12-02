@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client';
 import { useNavigate } from 'react-router'
 import './WriteArea.css'
 import { IoMdImage } from "react-icons/io";
@@ -6,6 +7,8 @@ import { MdOutlineGifBox } from "react-icons/md";
 import { HiOutlineEmojiHappy } from "react-icons/hi";
 import { useAuth } from '../../context/AuthContext'
 import { createPost } from '../../lib/posts'
+import { IoCloseSharp } from "react-icons/io5";
+
 
 
 export default function WriteArea({ pfp, onPostCreated }) {
@@ -54,6 +57,7 @@ export default function WriteArea({ pfp, onPostCreated }) {
             const image = document.createElement("img")
             const imgButton = document.createElement("button")
             const imgDiv = document.createElement("div")
+            const buttonRoot = createRoot(imgButton)
 
             imgButton.className = "img-delete"
             imgButton.addEventListener("click", () => {
@@ -65,6 +69,7 @@ export default function WriteArea({ pfp, onPostCreated }) {
             fileArea.current.appendChild(imgDiv)
             imgDiv.appendChild(image)
             imgDiv.appendChild(imgButton)
+            buttonRoot.render(<IoCloseSharp/>)
         }
     }
 
@@ -83,7 +88,7 @@ export default function WriteArea({ pfp, onPostCreated }) {
                 </div>
                 <div className='bottom-area'>
                     <div className='icons-area'>
-                        <input type="file" name="img-input" id='img-input' accept='.png, .jpg, .jpeg, .webp' ref={fileInputRef} onChange={updatePreview} />
+                        <input type="file" name="img-input" id='img-input' accept='.png, .jpg, .jpeg, .gif' ref={fileInputRef} onChange={updatePreview} />
                         <label htmlFor="img-input" className='img-button' title={file ? file.name : undefined}><IoMdImage /></label>
                         <MdOutlineGifBox />
                         <HiOutlineEmojiHappy />

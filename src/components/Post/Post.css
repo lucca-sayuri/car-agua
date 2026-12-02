@@ -20,17 +20,9 @@
     background-color: rgb(25, 68, 97);
 }
 
-.post-user a {
-    text-decoration: none;
-}
-
 .user-name {
     color: var(--color-white);
     text-decoration: none;
-}
-
-.user-name:hover {
-    text-decoration: underline;
 }
 
 .post-pfp img {
