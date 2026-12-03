@@ -13,6 +13,8 @@ import PostPage from "./pages/PostPage/PostPage";
 import Profile from "./pages/Profile/Profile";
 import "./index.css";
 import CenteredLayout from "./layouts/CenteredLayout/CenteredLayout";
+import RecoverPassword from "./pages/RecoverPassword/RecoverPassword";
+import ResetPassword from "./pages/ResetPassword/ResetPassword";
 
 //Y: até já daria pra trancar as outras páginas se !tiverlogado mas isso dificultaria os tests;
 createRoot(document.getElementById("root")).render(
@@ -31,8 +33,13 @@ createRoot(document.getElementById("root")).render(
             </Route>
             <Route path="/noticias" element={<News />} />
             <Route path="/cadastro" element={<Register />} />
-            <Route path="/perfil/:userid" element ={<Profile/>} />
+            <Route path="/perfil/:userid" element={<Profile />} />
             <Route path="*" element={<PageNotFound />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/info/:infoTab" element={<Info />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/recuperar-senha" element={<RecoverPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
           </Route>
         </Routes>
       </BrowserRouter>

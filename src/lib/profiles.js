@@ -44,3 +44,10 @@ export async function changeDisplayName(newName) {
   const { error } = await supabase.auth.updateUser({ data: { name: newName } })
   if (error) throw error
 }
+
+export async function sendPasswordReset(email, redirectTo) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo,
+  })
+  if (error) throw error
+}

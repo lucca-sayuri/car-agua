@@ -38,5 +38,5 @@ const DEFAULT_OPTIONS = {
 }
 
 export default function LineChart({ data = DEFAULT_DATA, options = DEFAULT_OPTIONS }) {
-    return <Line data={data} options={DEFAULT_OPTIONS} />
+    return <Line data={data} options={options} />
 }

@@ -11,10 +11,9 @@ import {
     updateProfile, uploadAvatar, changePassword, changeDisplayName, fetchProfile
 } from '../../lib/profiles'
 import AdminPanel from './AdminPanel'
-import { supabase } from '../../lib/supabaseClient'
 
 export default function Profile() {
-    const { user, profile: myProfile, isAdmin, refreshProfile, logout } = useAuth()
+    const { user, profile: isAdmin, refreshProfile, logout } = useAuth()
     const { userid } = useParams()
     const navigate = useNavigate()
 

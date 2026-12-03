@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { useAuth } from '../../context/AuthContext'
 import './Login.css'
-import backgroundTexture from '../../assets/background-texture.png'
 
 export default function Login() {
     const { login } = useAuth()
@@ -10,8 +9,6 @@ export default function Login() {
     const [password, setPassword] = useState('')
     const [errorMessage, setErrorMessage] = useState('')
     const [loading, setLoading] = useState(false)
-    const { user } = useAuth()
-
 
     const navigate = useNavigate()
 
@@ -19,47 +16,38 @@ export default function Login() {
         event.preventDefault()
         setErrorMessage('')
         setLoading(true)
-
         try {
             await login(email, password)
             navigate('/')
         } catch (error) {
-            setErrorMessage(
-                error.message || 'Não foi possível entrar na sua conta.'
-            )
+            setErrorMessage(error.message || 'Não foi possível entrar na sua conta.')
         } finally {
             setLoading(false)
         }
     }
 
     return (
-        <>
-            <div className='login-area'>
-                <div className="login-box">
+        <div className='login-area'>
+            <div className="login-box">
                 <h1>LOGIN</h1>
-
                 <form className="form-login" onSubmit={handleSubmit}>
-
                     <label htmlFor="login-email">E-mail</label>
-                    <input id="login-email" type="email" placeholder="Insira o seu e-mail..." value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
-
+                    <input id="login-email" type="email" placeholder="Insira o seu e-mail..." value={email}
+                        onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
                     <label htmlFor="login-password">Senha</label>
-                    <input id="login-password" type="password" name="password" placeholder="Insira a sua senha..." value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required />
-
+                    <input id="login-password" type="password" name="password" placeholder="Insira a sua senha..."
+                        value={password} onChange={(e) => setPassword(e.target.value)}
+                        autoComplete="current-password" required />
                     {errorMessage && <p role="alert">{errorMessage}</p>}
-
                     <button type="submit" disabled={loading}>
                         {loading ? 'Entrando...' : 'Entrar'}
                     </button>
-
                 </form>
-
                 <div className="login-redirects">
                     <NavLink to="/cadastro">Não tem uma conta?</NavLink>
-                    <NavLink to={`/perfil/${user.id}`}>Esqueceu a sua senha?</NavLink>
+                    <NavLink to="/recuperar-senha">Esqueceu a sua senha?</NavLink>
                 </div>
             </div>
-            </div>
-        </>
+        </div>
     )
 }

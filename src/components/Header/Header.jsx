@@ -20,13 +20,13 @@ export default function Header() {
                 <NavLink to="/info/agua" className={navLinkClass}>Saneamento</NavLink>
                 <NavLink to="/noticias" className={navLinkClass}>Notícias</NavLink>
                 <NavLink to="/mural" className={navLinkClass}>Mural</NavLink>
-                {isAuthenticated
-                    ? <NavLink to={`/perfil/${user.id}`} className={navLinkClass}>
+                {isAuthenticated ? (
+                    <NavLink to={`/perfil/${user.id}`} className={navLinkClass}>
                         {profile?.nome?.split(' ')[0] || 'Perfil'}
-                      </NavLink>
-                    : <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
-                }
-                <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
+                    </NavLink>
+                ) : (
+                    <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
+                )}
             </nav>
         </header>
     )

@@ -54,6 +54,13 @@ export default function AdminPanel() {
     useEffect(() => { loadNews() }, [])
     useEffect(() => { loadTab(tabSlug) }, [tabSlug])
     useEffect(() => { loadCharts(tabSlug) }, [tabSlug])
+    useEffect(() => {
+    loadTab(tabSlug)
+    loadCharts(tabSlug)
+    setChartForm(null)
+    setChartJson('')
+    setChartErr('')
+}, [tabSlug])
 
     useEffect(() => {
         return () => { if (preview) URL.revokeObjectURL(preview) }
