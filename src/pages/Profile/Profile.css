@@ -25,7 +25,6 @@
 .profile-box {
     background-color: var(--color-zure);
     display: flex;
-    max-width: fit-content;
     border-radius: 10px;
     padding: 42px 42px;
     font-size: 20px;
@@ -33,8 +32,7 @@
     gap: 60px; 
     flex-direction: column;
     align-items: center;
-    width: 100%;
-    box-sizing: border-box;
+    width: 30%;
 }
 
 .profile-name {
@@ -83,6 +81,18 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.edit-profile hr {
+    width: 100%;
+    color: var(--color-white);
+}
+
+.edit-profile h3 {
+    font-size: 30px;
 }
 
 .edit-profile label {
@@ -91,6 +101,8 @@
     font-size: 18px;
     margin-left: 8px;
     margin-bottom: 6px;
+    align-self: start;
+    margin-top: 32px;
 }
 
 .edit-profile input {
@@ -102,6 +114,7 @@
     font-family: var(--font-dm);
     font-weight: normal;
     outline: none;
+    width: 100%;
 }
 
 .edit-profile input:focus {

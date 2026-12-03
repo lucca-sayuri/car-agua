@@ -211,6 +211,7 @@ export default function Profile() {
                 </div>
 
                 <div className="edit-profile">
+                    <hr />
                     <label>Nome</label>
                     <input
                         type="text"
@@ -235,7 +236,7 @@ export default function Profile() {
                 </div>
 
                 {canEdit && (
-                    <div className="edit-profile" style={{ marginTop: 24 }}>
+                    <div className="edit-profile">
                         <h3>Alterar senha</h3>
                         <label>Nova senha</label>
                         <input

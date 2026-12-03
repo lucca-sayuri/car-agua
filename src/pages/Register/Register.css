@@ -53,6 +53,7 @@
     width: 100%;
     outline-width: 3px;
     outline-style: hidden;
+    font-family: var(--font-hanken);
 }
 
 .form-register input:focus {

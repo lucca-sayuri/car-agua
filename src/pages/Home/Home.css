@@ -3,17 +3,47 @@
     flex-direction: column;
     align-items: center;
     width: 100%;
+    position: relative;
 }
 
 .banner-scroll {
     display: flex;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    overflow-y: hidden;
     height: 720px;
     position: relative;
     anchor-name: --scroll;
+    scroll-marker-group: after;
+    width: 100%;
+}
+
+.banner-scroll::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    z-index: 3;
+    width: 100%;
+    height: fit-content;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.banner::scroll-marker {
+    height: 16px;
+    width: 16px;
+    background-color: var(--color-white);
+    content: "";
+    border-radius: 50%;
+    border-width: 2px;
+    border-color: var(--color-cian);
+    border-style: solid;
+}
+
+.banner::scroll-marker:target-current {
+    background-color: var(--color-cian);
+    border-color: var(--color-cian);
 }
 
 .banner-scroll::-webkit-scrollbar {
@@ -101,6 +131,7 @@
     background: linear-gradient(to bottom, rgb(33, 33, 34), rgba(255,0,0,0) 70%);
     z-index: 1;
     overflow: hidden;
+    pointer-events: none;
 }
 
 .banner-3 img {
