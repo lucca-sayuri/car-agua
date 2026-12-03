@@ -1,4 +1,4 @@
-import { createContext, useState, useContext, useEffect } from 'react'
+import { createContext, useState, useContext, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { fetchProfile } from '../lib/profiles'
 
@@ -8,14 +8,25 @@ export const AuthProvider = ({ children }) => {
     const [session, setSession] = useState(null)
     const [profile, setProfile] = useState(null)
     const [loading, setLoading] = useState(true)
+    const reqIdRef = useRef(0)
 
     async function loadProfile(userId) {
-        if (!userId) { setProfile(null); return }
+        if (!userId) {
+            setProfile(null)
+            return
+        }
+
+        const myReq = ++reqIdRef.current
+
         try {
             const p = await fetchProfile(userId)
-            // SÓ seta se ainda for o mesmo usuário (evita race condition)
+
+            // descarta resposta se uma requisição mais nova começou
+            if (myReq !== reqIdRef.current) return
+
             setProfile(p)
         } catch (e) {
+            if (myReq !== reqIdRef.current) return
             console.error('Erro ao carregar profile:', e.message)
             setProfile(null)
         }
@@ -26,19 +37,27 @@ export const AuthProvider = ({ children }) => {
 
         supabase.auth.getSession().then(({ data }) => {
             if (ignore) return
+
             const s = data?.session ?? null
             setSession(s)
-            loadProfile(s?.user?.id).finally(() => { if (!ignore) setLoading(false) })
+
+            loadProfile(s?.user?.id).finally(() => {
+                if (!ignore) setLoading(false)
+            })
         })
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
-            // ignora eventos que não mudam o usuário (TOKEN_REFRESHED, INITIAL_SESSION)
-            if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(
+            (event, newSession) => {
+                if (ignore) return
 
-            setSession(newSession)
-            setProfile(null)   // ← LIMPA o profile ANTES de recarregar (crítico!)
-            loadProfile(newSession?.user?.id)
-        })
+                // só reage a eventos que mudam o usuário
+                if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return
+
+                setSession(newSession)
+                setProfile(null) // ← LIMPA antes de recarregar (evita race)
+                loadProfile(newSession?.user?.id)
+            }
+        )
 
         return () => {
             ignore = true
@@ -55,7 +74,7 @@ export const AuthProvider = ({ children }) => {
     const logout = async () => {
         const { error } = await supabase.auth.signOut()
         if (error) throw error
-        setProfile(null)   // limpa explicitamente
+        setProfile(null)
     }
 
     const refreshProfile = async () => {
@@ -65,13 +84,27 @@ export const AuthProvider = ({ children }) => {
 
     const user = session?.user ?? null
     const isAuthenticated = Boolean(user)
-    const isAdmin = profile?.role === 'admin' && profile?.id === user?.id   // ← dupla checagem
+
+    const isAdmin = Boolean(
+        user?.id &&
+        profile?.id === user.id &&
+        profile?.role === 'admin'
+    )
 
     return (
-        <AuthContext.Provider value={{
-            user, session, profile, isAuthenticated, isAdmin,
-            loading, login, logout, refreshProfile,
-        }}>
+        <AuthContext.Provider
+            value={{
+                user,
+                session,
+                profile,
+                isAuthenticated,
+                isAdmin,
+                loading,
+                login,
+                logout,
+                refreshProfile,
+            }}
+        >
             {children}
         </AuthContext.Provider>
     )
