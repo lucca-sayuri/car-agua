@@ -19,7 +19,12 @@ import { FaPlus } from "react-icons/fa6";
 import './AdminPanel.css'
 
 export default function AdminPanel() {
-    const { user } = useAuth()
+    
+    const { user, isAdmin, profile } = useAuth()
+
+    if (!isAdmin || !profile || profile.id !== user?.id) {
+        return null
+    }
 
     const [news, setNews] = useState([])
     const [newsForm, setNewsForm] = useState(EMPTY_FORM)
