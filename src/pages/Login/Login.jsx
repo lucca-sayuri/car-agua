@@ -10,6 +10,8 @@ export default function Login() {
     const [password, setPassword] = useState('')
     const [errorMessage, setErrorMessage] = useState('')
     const [loading, setLoading] = useState(false)
+    const { user } = useAuth()
+
 
     const navigate = useNavigate()
 
@@ -54,7 +56,7 @@ export default function Login() {
 
                 <div className="login-redirects">
                     <NavLink to="/cadastro">Não tem uma conta?</NavLink>
-                    <NavLink to="/suporte">Esqueceu a sua senha?</NavLink>
+                    <NavLink to={`/perfil/${user.id}`}>Esqueceu a sua senha?</NavLink>
                 </div>
             </div>
             </div>

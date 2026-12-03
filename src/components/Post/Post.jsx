@@ -46,7 +46,7 @@ export default function Post(props) {
                             title="Excluir post"
                             onClick={handleDelete}
                         >
-                            X
+                            <FaTrash/>
                         </button>
                     )}
                 </div>

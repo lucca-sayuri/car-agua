@@ -33,6 +33,8 @@ header {
 .nav-bar a {
     position: relative;
     transition: all 0.2s;
+    outline: none;
+    border: none;
 }
 
 .nav-bar a::after {

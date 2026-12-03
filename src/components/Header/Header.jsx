@@ -26,6 +26,7 @@ export default function Header() {
                       </NavLink>
                     : <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
                 }
+                <NavLink to="/login" className={navLinkClass}>Entrar</NavLink>
             </nav>
         </header>
     )

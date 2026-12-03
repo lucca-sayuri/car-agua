@@ -10,6 +10,13 @@ const EMPTY_FORM = { id: null, title: '', description: '', image_url: '', source
 import {
     fetchInfoCharts, upsertInfoChart, deleteInfoChart,
 } from '../../lib/infoContent'
+import { IoCloseSharp } from "react-icons/io5"
+import { FaPlus } from "react-icons/fa6";
+
+
+
+
+import './AdminPanel.css'
 
 export default function AdminPanel() {
     const { user } = useAuth()
@@ -168,25 +175,26 @@ export default function AdminPanel() {
     }
 
     return (
-        <div style={{ marginTop: 40, width: '100%', color: '#102A3B' }}>
-            <h2>Painel Administrativo</h2>
+        <div className='admin-area'>
             {err && <p style={{ color: 'red' }}>{err}</p>}
 
-            <section style={{ marginTop: 24, background: 'white', padding: 16, borderRadius: 8 }}>
+            <h2 className='panel-title'>Painel Administrativo</h2>
+            <section className='admin-panel'>
                 <h3>{newsForm.id ? 'Editar notícia' : 'Nova notícia'}</h3>
 
                 <form onSubmit={saveNews} style={{ display: 'grid', gap: 8, marginBottom: 16 }}>
-                    <input placeholder="Título" value={newsForm.title}
+
+                    <input placeholder="Título" className='news-input' value={newsForm.title}
                         onChange={e => setNewsForm({ ...newsForm, title: e.target.value })} required />
 
-                    <textarea placeholder="Descrição" rows={4} value={newsForm.description}
+                    <textarea placeholder="Descrição" className='news-input' rows={4} value={newsForm.description}
                         onChange={e => setNewsForm({ ...newsForm, description: e.target.value })} required />
 
-                    <input placeholder="URL da fonte (opcional)" value={newsForm.source_url}
+                    <input placeholder="URL da fonte (opcional)" className='news-input' value={newsForm.source_url}
                         onChange={e => setNewsForm({ ...newsForm, source_url: e.target.value })} />
 
                     {/* Upload da imagem */}
-                    <label style={{ fontSize: 14, fontWeight: 'bold' }}>Imagem da notícia</label>
+                    <label>Imagem da notícia</label>
                     <input
                         ref={fileInputRef}
                         type="file"
@@ -199,7 +207,6 @@ export default function AdminPanel() {
                             <img
                                 src={preview || newsForm.image_url}
                                 alt="preview"
-                                style={{ width: '100%', borderRadius: 8, objectFit: 'cover' }}
                             />
                             <button
                                 type="button"
@@ -209,60 +216,62 @@ export default function AdminPanel() {
                                     setNewsForm({ ...newsForm, image_url: '' })
                                     if (fileInputRef.current) fileInputRef.current.value = ''
                                 }}
-                                style={{ fontSize: 12, marginTop: 4 }}
+                                className='remove-image'
                             >
-                                Remover imagem
+                                <IoCloseSharp/>
                             </button>
                         </figure>
                     )}
 
-                    <button type="submit" disabled={saving}>
+                    <button type="submit" disabled={saving} className='form-button create-button'>
                         {saving ? 'Salvando…' : newsForm.id ? 'Atualizar' : 'Criar'}
                     </button>
 
                     {newsForm.id && (
-                        <button type="button" onClick={resetForm}>Cancelar edição</button>
+                        <button type="button" className='form-button cancel-edit' onClick={resetForm}>Cancelar edição</button>
                     )}
                 </form>
 
+
+                    <h3>Notícias existentes</h3>
                 <ul>
                     {news.map(n => (
                         <li key={n.id} style={{ marginBottom: 8 }}>
                             <strong>{n.title}</strong> — {n.description.slice(0, 60)}…
-                            <button onClick={() => startEdit(n)} style={{ marginLeft: 8 }}>Editar</button>
-                            <button onClick={() => removeNews(n.id)} style={{ marginLeft: 4 }}>Excluir</button>
+                            <button onClick={() => startEdit(n)} className='form-button lil-button'>Editar</button>
+                            <button onClick={() => removeNews(n.id)} className='form-button lil-button'>Excluir</button>
                         </li>
                     ))}
                 </ul>
             </section>
 
-            <section style={{ marginTop: 24, background: 'white', padding: 16, borderRadius: 8 }}>
-                <h3>Textos das abas de Saneamento</h3>
+            <section className='admin-panel'>
+                <h3>Textos da página Info</h3>
                 <select value={tabSlug} onChange={e => setTabSlug(e.target.value)}>
                     {TABS.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
 
-                <form onSubmit={saveTab} style={{ display: 'grid', gap: 8, marginTop: 12 }}>
+                <form onSubmit={saveTab} className='edit-info'>
                     <input placeholder="Título" value={tabForm.title}
                         onChange={e => setTabForm({ ...tabForm, title: e.target.value })} required />
-                    <textarea placeholder="Descrição" rows={5} value={tabForm.description}
+                    <textarea placeholder="Descrição" value={tabForm.description}
                         onChange={e => setTabForm({ ...tabForm, description: e.target.value })} required />
                     <button type="submit">Salvar</button>
                 </form>
             </section>
 
-            <section style={{ marginTop: 24, background: 'white', padding: 16, borderRadius: 8 }}>
+            <section className='admin-panel'>
                 <h3>Gráficos da aba "{tabSlug}"</h3>
 
-                <button type="button" onClick={startNewChart} style={{ marginBottom: 12 }}>
-                    + Novo gráfico
+                <button type="button" onClick={startNewChart} className='new-graph'>
+                    <FaPlus/>  Novo Gráfico
                 </button>
 
                 {chartForm && (
                     <form onSubmit={saveChart} style={{ display: 'grid', gap: 8, marginBottom: 16, border: '1px solid #ccc', padding: 12, borderRadius: 8 }}>
                         <label>Título</label>
                         <input value={chartForm.title}
-                            onChange={e => setChartForm({ ...chartForm, title: e.target.value })} required />
+                            onChange={e => setChartForm({ ...chartForm, title: e.target.value })} required  className='graph-title-input'/>
 
                         <label>Tipo</label>
                         <select value={chartForm.chart_type}
@@ -274,21 +283,21 @@ export default function AdminPanel() {
 
                         <label>Ordem</label>
                         <input type="number" value={chartForm.ordem}
-                            onChange={e => setChartForm({ ...chartForm, ordem: Number(e.target.value) })} />
+                            onChange={e => setChartForm({ ...chartForm, ordem: Number(e.target.value) })} className='chart-order' />
 
                         <label>Data (JSON)</label>
                         <textarea
-                            rows={12}
+                            rows={24}
                             value={chartJson}
                             onChange={e => setChartJson(e.target.value)}
-                            style={{ fontFamily: 'monospace', fontSize: 12 }}
+                            className='json-input'
                         />
 
                         {chartErr && <p style={{ color: 'red' }}>{chartErr}</p>}
 
                         <div style={{ display: 'flex', gap: 8 }}>
-                            <button type="submit">Salvar gráfico</button>
-                            <button type="button" onClick={() => { setChartForm(null); setChartJson(''); setChartErr('') }}>
+                            <button type="submit" className='form-button lil-button'>Salvar gráfico</button>
+                            <button type="button" onClick={() => { setChartForm(null); setChartJson(''); setChartErr('') }} className='form-button lil-button cancel-edit'>
                                 Cancelar
                             </button>
                         </div>
@@ -299,8 +308,8 @@ export default function AdminPanel() {
                     {charts.map(c => (
                         <li key={c.id} style={{ marginBottom: 8 }}>
                             <strong>[{c.chart_type}] {c.title}</strong>
-                            <button onClick={() => startEditChart(c)} style={{ marginLeft: 8 }}>Editar</button>
-                            <button onClick={() => removeChart(c.id)} style={{ marginLeft: 4 }}>Excluir</button>
+                            <button onClick={() => startEditChart(c)} className='lil-button form-button'>Editar</button>
+                            <button onClick={() => removeChart(c.id)} className='lil-button form-button'>Excluir</button>
                         </li>
                     ))}
                 </ul>

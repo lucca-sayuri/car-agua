@@ -5,6 +5,7 @@ import placeholder from '../../assets/placeholder.png'
 import { FaSearch } from 'react-icons/fa'
 import { useAuth } from '../../context/AuthContext'
 import { fetchPosts } from '../../lib/posts'
+import safeJsonStringify from 'safe-json-stringify'
 
 import './Mural.css'
 
@@ -106,7 +107,7 @@ export default function Mural() {
                                 text={post.text}
                                 image={post.image}
                                 id={post.id}
-                                onDeleted={handleDeleted}
+                                onDeleted={safeJsonStringify(handleDeleted)}
                             />
                         ))}
                     </div>

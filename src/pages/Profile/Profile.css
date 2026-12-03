@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 80%;
+    width: 90%;
 }
 
 .profile-picture {
@@ -10,6 +10,9 @@
     width: 240px;
     border-radius: 320px;
     overflow: hidden;
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-white);
 }
 
 .profile-picture img {
@@ -26,13 +29,13 @@
     border-radius: 10px;
     padding: 42px 42px;
     font-size: 20px;
-    gap: 30px;
     color: var(--color-white);
-    gap: 60px;
+    gap: 60px; 
     flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
 }
-
-
 
 .profile-name {
     font-size: 27px;
@@ -45,6 +48,7 @@
 
 .pfp-div {
     position: relative;
+    width: fit-content;
 }
 
 .pfp-edit-button {
@@ -78,6 +82,7 @@
 .edit-profile {
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
 .edit-profile label {
@@ -195,4 +200,45 @@
     width: 100%;
     display: flex;
     justify-content: center;
+}
+
+.logout-button {
+    background-color: rgb(233, 32, 75);
+    color: var(--color-white);
+    width: 80%;
+    border: none;
+    font-family: var(--font-lora);
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.logout-button:hover {
+    background-color: rgb(199, 61, 107);
+}
+
+
+.profile-confirm-btn {
+    background-color: var(--color-green);
+    font-family: var(--font-lora);
+    border-radius: 8px;
+    padding: 8px 20px;
+    border: none;
+    color: var(--color-white);
+    font: bold;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.profile-confirm-btn:hover {
+    background-color: #3fa392;
 }

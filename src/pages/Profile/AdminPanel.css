@@ -1,0 +1,232 @@
+.admin-area {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    width: 75%;
+}
+
+.panel-title {
+    margin-top: 40px;
+    margin-bottom: -70px;
+}
+
+.admin-panel {
+    background-color: var(--color-zure);
+    color: var(--color-white);
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-dm);
+}
+
+.admin-panel h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.admin-panel label {
+    font-size: 20px;
+    font-family: var(--font-lora);
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 4px;
+}
+
+.news-input {
+    margin-top: 5px;
+    background-color: var(--color-cian);
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    padding: 5px 8px;
+    font-family: var(--font-dm);
+    font-weight: 500;
+    color: var(--color-white);
+}
+
+.news-input::placeholder {
+    color: #5dd2d4;
+}
+
+.news-input:focus {
+    background-color: #5dcbcd;
+    color: var(--color-slate);
+    outline-width: 2px;
+    outline-style: solid;
+    outline-color: var(--color-white);
+}
+
+.form-button {
+    background-color: var(--color-green);
+    border: none;
+    border-radius: 5px;
+    color: var(--color-white);
+    font-family: var(--font-dm);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+    font-weight: 500;
+}
+
+.form-button:hover {
+    background-color: #3fa392;
+}
+
+.create-button {
+    max-width: 50%;
+    justify-self: center;
+    padding: 8px 100px;
+    font-size: 18px;
+    border-radius: 16px;
+}
+
+.admin-panel figure {
+    max-width: 320px;
+    margin: 0;
+    position: relative;
+}
+
+.admin-panel img {
+    width: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.remove-image {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    text-align: center;
+    border: none;
+    background-color: black;
+    opacity: 0.66;
+    color: var(--color-white);
+    cursor: pointer;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lil-button {
+    margin: 0px 6px;
+}
+
+.cancel-edit {
+    background-color: rgb(233, 32, 75);
+    max-width: 50%;
+    justify-self: center;
+}
+
+.cancel-edit:hover {
+    background-color: rgb(199, 61, 107);
+}
+
+.edit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+    align-items: center;
+}
+
+.edit-info textarea, input {
+    font: var(--font-dm);
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-cian);
+    color: var(--color-white);
+}
+
+.edit-info textarea:focus, input:focus {
+    background-color: #5dd2d4;
+    color: var(--color-slate);
+    outline: 3px;
+    outline-color: var(--color-white);
+    outline-style: solid;
+}
+
+.edit-info textarea::placeholder, input::placeholder {
+    color: #5dcbcd;
+}
+
+.edit-info textarea {
+    resize: none;
+    field-sizing: content;
+    min-height: fit-content;
+    padding: 4px 8px;
+    font-weight: 450;
+}
+
+.edit-info input {
+    font-size: 18px;
+    font-family: var(--font-lora);
+    font-weight: bold;
+    padding: 8px;
+    width: 50%;
+    text-align: center;
+}
+
+.edit-info button {
+    background-color: var(--color-green);
+    font-family: var(--font-lora);
+    font-weight: bold;
+    color: var(--color-white);
+    width: 50%;
+    justify-self: center;
+    padding: 10px 20px;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+}
+
+.new-graph {
+    width: 30%;
+    align-self: center;
+    font-family: var(--font-dm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    gap: 6px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.new-graph:hover {
+    background-color: #3fa392;
+}
+
+.graph-title-input {
+    font-size: 18px;
+    font-family: var(--font-lora);
+    font-weight: bold;
+    padding: 6px 10px;
+    width: 50%;
+    justify-self: left;
+}
+
+.chart-order {
+    padding: 4px 10px;
+    width: fit-content;
+}
+
+.json-input {
+    background-color: var(--color-slate);
+    resize: none;
+    color: var(--color-white);
+    font-family: var(--font-fira);
+}

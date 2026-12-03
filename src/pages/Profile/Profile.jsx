@@ -155,7 +155,7 @@ export default function Profile() {
                             disabled={!canEdit}
                         />
                         {canEdit && (
-                            <button onClick={saveName} style={{ marginTop: 8, padding: 8, borderRadius: 8 }}>
+                            <button onClick={saveName} className='profile-confirm-btn'>
                                 Salvar nome
                             </button>
                         )}
@@ -172,7 +172,7 @@ export default function Profile() {
                             <input type="password" value={pwd} onChange={e => setPwd(e.target.value)} />
                             <label>Confirmar senha</label>
                             <input type="password" value={pwd2} onChange={e => setPwd2(e.target.value)} />
-                            <button onClick={savePassword} style={{ marginTop: 8, padding: 8, borderRadius: 8 }}>
+                            <button onClick={savePassword} className='profile-confirm-btn'>
                                 Alterar senha
                             </button>
                         </div>

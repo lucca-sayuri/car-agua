@@ -65,6 +65,7 @@
     width: 100%;
     outline-width: 3px;
     outline-style: hidden;
+    font-family: var(--font-dm);
 }
 
 .form-login input:focus {
