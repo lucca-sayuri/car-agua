@@ -10,7 +10,7 @@ const DEFAULT_DATA = {
         data: [125115, 29201, 15969],
         backgroundColor: ['rgba(35,86,120,0.8)', 'rgba(87,204,152,0.8)', '#5dcbcd'],
         borderColor: ['rgba(35,86,120,1)', 'rgba(87,204,152,1)', '#5dcbcd'],
-        borderWidth: 1,
+        borderWidth: 1
     }]
 }
 
@@ -19,7 +19,7 @@ const DEFAULT_OPTIONS = {
     plugins: {
         legend: {
             position: 'bottom',
-            labels: { color: 'white', font: { size: 14 } }
+            labels: { color: 'white', font: { size: 14, family: "DM Sans" } }
         }
     }
 }

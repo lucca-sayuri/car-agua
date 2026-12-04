@@ -10,6 +10,7 @@
     color: var(--color-white);
     gap: 24px;
     cursor: pointer;
+    position: relative;
 }
 
 .post-link {
@@ -73,4 +74,21 @@
 
 .post-text {
     margin-bottom: 4px;
+}
+
+.post-delete {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    border: none;
+    color: var(--color-white);
+    background-color: var(--color-slate);
+    opacity: 0.8;
+    cursor: pointer;
+}
+.post-delete:hover {
+    opacity: 1;
 }

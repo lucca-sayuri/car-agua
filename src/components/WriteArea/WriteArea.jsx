@@ -2,8 +2,6 @@ import { useRef, useState, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router'
 import './WriteArea.css'
 import { IoMdImage } from "react-icons/io"
-import { MdOutlineGifBox } from "react-icons/md"
-import { HiOutlineEmojiHappy } from "react-icons/hi"
 import { IoCloseSharp } from "react-icons/io5"
 import { useAuth } from '../../context/AuthContext'
 import { createPost } from '../../lib/posts'
@@ -95,8 +93,6 @@ export default function WriteArea({ pfp, onPostCreated }) {
                     <label htmlFor="img-input" className='img-button' title={file ? file.name : undefined}>
                         <IoMdImage />
                     </label>
-                    <MdOutlineGifBox />
-                    <HiOutlineEmojiHappy />
                 </div>
 
                 <button

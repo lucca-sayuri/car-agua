@@ -5,13 +5,14 @@
     border-radius: 10px;
     overflow: hidden;
     padding-bottom: 10px;
+    max-height: 372px;
 }
 
 .card-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: bottom;
+    object-position: center;
 }
 
 .card-cover {
@@ -24,10 +25,11 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 4px;
+    overflow: hidden;
 }
 
 .text-area h1 {
-    font-size: 22px;
+    font-size: 20px;
     margin-top: 10px;
 }
 
