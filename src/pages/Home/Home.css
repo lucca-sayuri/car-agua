@@ -1,108 +1,194 @@
 .home-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+  --banner-h: clamp(640px, 88dvh, 780px);
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
+/* Carrossel (CSS puro): rolagem com encaixe, marcadores e botões nativos */
 .banner-scroll {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    overflow-y: hidden;
-    height: 720px;
-    position: relative;
-    anchor-name: --scroll;
+  position: relative;
+  width: 100%;
+  height: var(--banner-h);
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  anchor-name: --scroll;
+  scroll-marker-group: after;
 }
 
 .banner-scroll::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
-.banner-scroll::scroll-button(right), .banner-scroll::scroll-button(left) {
-    content: url("../../assets/arrow.png");
-    border: none;
-    background: transparent;
-    font-size: 40px;
-    font-family: var(--font-hanken);
-    cursor: pointer;
-    position: fixed;
-    position-anchor: --scroll;
-    position-area: right center;
-    z-index: 2;
+/* Marcadores em forma de "traço de régua": o atual é preenchido em ipê */
+.banner-scroll::scroll-marker-group {
+  z-index: 3;
+  width: 100%;
+  height: fit-content;
+  margin-top: 22px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
-.banner-scroll::scroll-button(right):disabled, .banner-scroll::scroll-button(left):disabled {
-    opacity: 0.5;
-    cursor: auto;
+.banner::scroll-marker {
+  content: "";
+  width: 40px;
+  height: 8px;
+  background-color: transparent;
+  border: 2px solid var(--color-zure);
+  border-radius: 0;
+}
 
+.banner::scroll-marker:target-current {
+  background-color: var(--color-ipe);
+  border-color: var(--color-slate);
+}
+
+.banner-scroll::scroll-button(right),
+.banner-scroll::scroll-button(left) {
+  content: url("../../assets/arrow.png");
+  border: none;
+  background: transparent;
+  font-size: 40px;
+  font-family: var(--font-hanken);
+  cursor: pointer;
+  position: fixed;
+  position-anchor: --scroll;
+  position-area: right center;
+  z-index: 2;
+}
+
+.banner-scroll::scroll-button(right):disabled,
+.banner-scroll::scroll-button(left):disabled {
+  opacity: 0.45;
+  cursor: auto;
 }
 
 .banner-scroll::scroll-button(left) {
-    transform: rotate(180deg);
-    position-area: left center;
+  transform: rotate(180deg);
+  position-area: left center;
 }
 
 .banner {
-    flex: 1 0 100%;
-    scroll-snap-align: start;
-    position: relative;
+  position: relative;
+  flex: 1 0 100%;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
 }
 
 .banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: bottom;
-}
-
-.banner-text {
-    position: absolute;
-    top: 16%;
-    left: 16%;
-    z-index: 2;
-}
-
-.banner-text h1 {
-    color: var(--color-white);
-    font-size: 100px;
-}
-
-.banner-text p {
-    font-size: 30px;
-    font-family: var(--font-hanken);
-    font-weight: bold;
-    color: #5dcbcd;
-    max-width: 65%;
-    margin-bottom: 90px;
-    text-shadow: 2px 2px 3px var(--color-slate);
-}
-
-.banner-text a {
-    background-color: var(--color-green);
-    padding: 16px 40px;
-    border-radius: 40px;
-    font-family: var(--font-dm);
-    text-decoration: none;
-    font-weight: bold;
-    color: var(--color-slate);
-    font-size: 20px;
-}
-
-.banner-text a:hover {
-    background-color: #59a393;
-}
-
-.gradient-overlay {
-    position: absolute;
-    width: 100%;
-    height: 720px;
-    background: linear-gradient(to bottom, rgb(33, 33, 34), rgba(255,0,0,0) 70%);
-    z-index: 1;
-    overflow: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
 }
 
 .banner-3 img {
-    object-position: 30% 70%;
+  object-position: 30% 70%;
+}
+
+/* Véu chapado (sem degradê) para uniformizar o brilho das fotos */
+.gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--banner-h);
+  background: rgb(16 42 59 / 0.38);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Placa de sinalização: texto sempre legível, qualquer que seja a foto */
+.banner-text {
+  --focus-ring: var(--color-ipe);
+  position: absolute;
+  z-index: 2;
+  top: clamp(28px, 7%, 72px);
+  left: clamp(16px, 8vw, 128px);
+  max-width: min(620px, calc(100% - 32px));
+  padding: 30px 36px 36px;
+  background: var(--color-slate);
+  color: var(--color-white);
+  border-left: 8px solid var(--color-green);
+}
+
+.banner-text h1 {
+  margin-bottom: 14px;
+  color: var(--color-green);
+  font-size: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.banner-text p {
+  margin-bottom: 28px;
+  color: var(--color-white);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.banner-text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 26px;
+  background: var(--color-ipe);
+  color: var(--color-slate);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.banner-text a::after {
+  content: "→";
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+/* Alerta climático integrado à base do primeiro banner */
+.banner-climate {
+  position: absolute;
+  z-index: 3;
+  bottom: 24px;
+  left: 50%;
+  width: min(760px, calc(100% - 2 * var(--gutter)));
+  transform: translateX(-50%);
+}
+
+.banner-climate .climate-box {
+  padding: 10px 16px;
+}
+
+.banner-climate .climate-now {
+  font-size: var(--text-base);
+}
+
+.banner-climate .climate-alert {
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 640px) {
+  .home-area {
+    --banner-h: 780px;
+  }
+
+  .banner-text {
+    left: 16px;
+    padding: 22px 22px 26px;
+    border-left-width: 6px;
+  }
 }

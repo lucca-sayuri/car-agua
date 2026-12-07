@@ -56,3 +56,10 @@ export async function sendPasswordReset(email, redirectTo) {
     })
     if (error) throw error
 }
+
+// append no final
+export function getRoleLabel(role) {
+    if (role === 'admin') return 'Administrador'
+    if (role === 'moderator') return 'Moderador'
+    return 'Usuário'
+}

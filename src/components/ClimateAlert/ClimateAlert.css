@@ -1,0 +1,75 @@
+/* Alerta climático: o nível do aviso vira a cor da lateral (régua de risco) */
+.climate-box {
+  --focus-ring: var(--color-ipe);
+  width: 100%;
+  max-width: 900px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--color-slate);
+  color: var(--color-white);
+  border: 1px solid rgb(248 250 252 / 0.25);
+  border-left: 8px solid var(--color-green);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+}
+
+.climate-high {
+  border-left-color: var(--color-clay);
+}
+
+.climate-medium {
+  border-left-color: var(--color-ipe);
+}
+
+.climate-now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-lg);
+}
+
+.climate-now svg {
+  flex: none;
+  color: var(--color-green);
+}
+
+.climate-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgb(248 250 252 / 0.09);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+}
+
+.climate-alert svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-ipe);
+}
+
+.climate-high .climate-alert svg {
+  color: #ff9b84;
+}
+
+.climate-alert strong {
+  font-family: var(--font-lora);
+}
+
+.climate-alert p {
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.climate-loading,
+.climate-err {
+  padding: 8px;
+  font-family: var(--font-dm);
+}
+
+.climate-err {
+  color: var(--color-clay-ink);
+}

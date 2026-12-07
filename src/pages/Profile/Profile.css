@@ -1,244 +1,275 @@
 .profile-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 90%;
+  width: min(var(--page-max), 100% - 2 * var(--gutter));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.profile-picture {
-    height: 240px;
-    width: 240px;
-    border-radius: 320px;
-    overflow: hidden;
-    border-width: 2px;
-    border-style: solid;
-    border-color: var(--color-white);
-}
-
-.profile-picture img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
+/* Painel do perfil: azul profundo com fita amarela. Fica escuro porque o
+   JSX pinta mensagens de erro/sucesso em tons claros (#ffb3b3 / #b3ffcc). */
 .profile-box {
-    background-color: var(--color-zure);
-    display: flex;
-    max-width: fit-content;
-    border-radius: 10px;
-    padding: 42px 42px;
-    font-size: 20px;
-    color: var(--color-white);
-    gap: 60px; 
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    box-sizing: border-box;
+  --focus-ring: var(--color-ipe);
+  width: min(100%, 520px);
+  padding: 40px clamp(20px, 5vw, 40px) 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  background: var(--color-zure);
+  color: var(--color-white);
+  border-top: 8px solid var(--color-ipe);
+  border-radius: var(--radius);
+  font-size: var(--text-lg);
 }
 
 .profile-name {
-    font-size: 27px;
-    font-weight: bold;
+  font-size: var(--text-xl);
+  font-weight: 700;
 }
 
 .profile-user {
-    margin-bottom: 4px;
+  margin-bottom: 4px;
 }
 
 .pfp-div {
-    position: relative;
-    width: fit-content;
+  position: relative;
+  width: fit-content;
+  padding-bottom: 14px;
+}
+
+.profile-picture {
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  background: var(--color-slate);
+  border: 4px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--color-green);
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .pfp-edit-button {
-    border: none;
-    border-radius: 2px;
-    background-color: var(--color-cian);
-    color: var(--color-white);
-    padding: 4px 8px;
-    font-family: var(--font-dm);
-    cursor: pointer;
-    position: absolute;
-    left: 10px;
-    bottom: 0;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.pfp-edit-button:hover {
-    background-color: #428599;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-ipe);
+  color: var(--color-slate);
+  border: 2px solid var(--color-slate);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
 }
 
 #pfp-input {
-    width: 0.1px;
-    height: 0.1px;
-    opacity: 0;
-    position: absolute;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
+.pfp-div:has(#pfp-input:focus-visible) .pfp-edit-button {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* Formulários do perfil (nome, senha) */
 .edit-profile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.edit-profile hr {
+  width: 100%;
+  margin-bottom: 4px;
+  border-top: 1.5px solid rgb(248 250 252 / 0.3);
+}
+
+.edit-profile h3 {
+  margin-top: 8px;
+  font-size: var(--text-xl);
 }
 
 .edit-profile label {
-    font-family: var(--font-hanken);
-    font-weight: bold;
-    font-size: 18px;
-    margin-left: 8px;
-    margin-bottom: 6px;
+  margin-top: 22px;
+  margin-bottom: 6px;
+  align-self: flex-start;
+  font-family: var(--font-hanken);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .edit-profile input {
-    background-color: var(--color-cian);
-    border: none;
-    padding: 8px 12px;
-    color: var(--color-white);
-    border-radius: 999px;
-    font-family: var(--font-dm);
-    font-weight: normal;
-    outline: none;
+  width: 100%;
+  padding: 11px 14px;
+  background: #fffdf8;
+  color: var(--color-ink);
+  border: 2px solid #fffdf8;
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-size: var(--text-base);
 }
 
 .edit-profile input:focus {
-    background-color: #5dcbcd;
-    color: var(--color-slate);
-    outline-width: 2px;
-    outline-style: solid;
-    outline-color: var(--color-white);
+  border-color: var(--color-ipe);
+  outline: 3px solid var(--color-ipe);
+  outline-offset: 1px;
 }
 
+/* ---------- Janela de recorte da foto ---------- */
+
 .pop-up {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    background-color: var(--color-zure);
-    border: none;
-    border-radius: 20px;
-    outline: none;
-    box-shadow: 2px 2px 20px 2px rgba(0,0,0,0.5);
+  --focus-ring: var(--color-ipe);
+  width: min(92vw, 400px);
+  margin: auto;
+  padding: 20px 24px 24px;
+  background: var(--color-slate);
+  color: var(--color-white);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.4);
+}
+
+.pop-up::backdrop {
+  background: rgb(16 42 59 / 0.78);
 }
 
 .pop-up figure {
-    width: 320px;
-    height: 320px;
-    overflow: hidden;
-    position: relative;
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  overflow: hidden;
 }
 
 .new-pfp {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
+/* Máscara circular: o recorte aparece, o resto escurece */
 .pfp-cutout {
-    width: 99%;
-    height: 99%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-width: 2px;
-    border-style: dashed;
-    border-color: var(--color-white);
-    border-radius: 999px;
-    box-shadow: 0px 0px 0px 999px black;
-    opacity: 0.5;
-}
-
-.close-popup {
-    border: none;
-    background: transparent;
-    font-size: 24px;
-    color: var(--color-white);
-    width: 24px;
-    height: 24px;
-    cursor: pointer;
-    margin-left: auto;
-    margin-right: 8px;
-    margin-bottom: 10px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 0.55);
 }
 
 .new-pfp-title {
-    display: flex;
-    flex-direction: row;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .new-pfp-title h1 {
-    font-size: 18px;
-    font-weight: normal;
-    font-family: var(--font-dm);
-    width: fit-content;
-    color: var(--color-white);
+  width: fit-content;
+  color: var(--color-white);
+  font-family: var(--font-dm);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.close-popup {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-white);
+  border: 1.5px solid rgb(248 250 252 / 0.6);
+  border-radius: var(--radius);
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .pop-up hr {
-    margin-bottom: 20px;
-    border-width: 1px;
-}
-
-.close-popup:hover {
-    color: #a1d6cb;
-}
-
-.confirm-button {
-    border-radius: 99px;
-    border: none;
-    background-color: #57cb97;
-    cursor: pointer;
-}
-
-.confirm-button:hover {
-    background-color: #3fa392;
+  margin-bottom: 20px;
+  border-top: 1px solid rgb(248 250 252 / 0.3);
 }
 
 .button-div {
-    width: 100%;
-    display: flex;
-    justify-content: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.confirm-button {
+  padding: 10px 28px;
+  background: var(--color-green);
+  color: var(--color-slate);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- Botões do painel ---------- */
+
+.profile-confirm-btn {
+  margin-top: 22px;
+  padding: 12px 22px;
+  display: inline-block;
+  background: var(--color-green);
+  color: var(--color-slate);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .logout-button {
-    background-color: rgb(233, 32, 75);
-    color: var(--color-white);
-    width: 80%;
-    border: none;
-    font-family: var(--font-lora);
-    font-size: 18px;
-    font-weight: bold;
-    border-radius: 6px;
-    padding: 10px 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.logout-button:hover {
-    background-color: rgb(199, 61, 107);
-}
-
-
-.profile-confirm-btn {
-    background-color: var(--color-green);
-    font-family: var(--font-lora);
-    border-radius: 8px;
-    padding: 8px 20px;
-    border: none;
-    color: var(--color-white);
-    font: bold;
-    cursor: pointer;
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 18px;
-}
-
-.profile-confirm-btn:hover {
-    background-color: #3fa392;
+  width: 100%;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--color-clay);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
 }

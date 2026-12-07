@@ -1,6 +1,12 @@
 .centered-layout {
-    display: flex;
-    min-height: 70dvh;
-    justify-content: center;
-    margin: 40px 0;
+  flex: 1 0 auto;
+  min-height: 70dvh;
+  display: flex;
+  justify-content: center;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px);
+}
+
+/* A Home começa colada no header: sem respiro no topo */
+.centered-layout:has(.home-area) {
+  padding: 0 0 clamp(32px, 5vw, 56px);
 }

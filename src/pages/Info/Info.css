@@ -1,29 +1,46 @@
 .info-area {
-    width: 75%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 32px;
+  width: min(var(--page-max), 100% - 2 * var(--gutter));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
 }
 
+/* Título da seção de dados: fio + régua, como um rodapé de mapa */
 .data-title {
-    margin-top: 60px;
-    background-color: var(--color-zure);
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    max-height: fit-content;
-    width: 50%;
-    padding: 16px 150px;
-    color: var(--color-white);
+  margin-top: 28px;
+  padding-bottom: 20px;
+  background: var(--ruler-ink) repeat-x left bottom;
+  border-bottom: 2px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.data-title h2 {
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .graph-grid {
-    display: grid;
-    width: 100%;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+
+.info-alert {
+  padding: 14px 18px;
+  background: var(--color-clay-tint);
+  color: var(--color-clay-ink);
+  border-left: 6px solid var(--color-clay);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-weight: 500;
+}
+
+/* Mensagens inline ("Carregando…", "Nenhum gráfico…") */
+.info-area > p {
+  padding: 16px 0;
+  color: var(--color-muted);
 }

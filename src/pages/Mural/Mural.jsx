@@ -13,7 +13,7 @@ import './Mural.css'
 const messageStyle = { gridColumn: '1 / -1', textAlign: 'center', padding: '40px', color: 'var(--color-white)' }
 
 export default function Mural() {
-    const { user } = useAuth()
+    const { user, canModerate } = useAuth()
 
     const [posts, setPosts] = useState([])
     const [loading, setLoading] = useState(true)
@@ -24,14 +24,14 @@ export default function Mural() {
     const [search, setSearch] = useState('')
 
     useEffect(() => {
-        // flag pra não dar setState depois que o componente sumiu ou a busca mudou
         let ignore = false
+        setLoading(true)
+        setError('')
 
-        fetchPosts(search)
+        fetchPosts(search, { includeAll: canModerate, currentUserId: user?.id })
             .then((rows) => {
                 if (ignore) return
                 setPosts(rows)
-                setError('')
             })
             .catch((err) => {
                 if (!ignore) setError(err.message || 'Não foi possível carregar o mural.')
@@ -40,10 +40,8 @@ export default function Mural() {
                 if (!ignore) setLoading(false)
             })
 
-        return () => {
-            ignore = true
-        }
-    }, [search])
+        return () => { ignore = true }
+    }, [search, user?.id, canModerate])
 
     function handleDeleted(id) {
         setPosts(current => current.filter(p => p.id !== id))
@@ -86,14 +84,31 @@ export default function Mural() {
                     </div>
                 </div>
 
-                <WriteArea pfp={user?.user_metadata?.avatar_url || placeholder} onPostCreated={handleNewPost} />
+                <WriteArea
+                    pfp={user?.user_metadata?.avatar_url || placeholder}
+                    onPostCreated={handleNewPost}
+                    isTrusted={canModerate}
+                />
 
                 <div className='grid-area'>
                     <div className='mural-grid'>
                         {loading && <p style={messageStyle}>Carregando mural…</p>}
-                        {!loading && error && <p style={messageStyle}>Erro ao carregar o mural: {error}</p>}
+
+                        {!loading && error && (
+                            <p style={messageStyle}>Erro ao carregar o mural: {error}</p>
+                        )}
+
                         {!loading && !error && posts.length === 0 && (
-                            <p style={messageStyle}>{search ? 'Nenhum post encontrado.' : 'Ainda não há posts no mural.'}</p>
+                            <div style={{ ...messageStyle, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                                <p style={{ fontSize: 18, fontWeight: 'bold' }}>
+                                    {search ? 'Nenhum post encontrado para essa busca.' : 'Ainda não há posts no mural.'}
+                                </p>
+                                <p>
+                                    {search
+                                        ? 'Tente outro termo ou limpe a busca.'
+                                        : 'Seja o primeiro a publicar um relato, ocorrência ou observação sobre o saneamento de Caraguatatuba.'}
+                                </p>
+                            </div>
                         )}
 
                         {posts.map((post) => (

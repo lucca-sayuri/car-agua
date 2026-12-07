@@ -1,69 +1,92 @@
 header {
-    width: 100%;
-    background-color: var(--color-green);
-    height: 90px;
-    display: flex;
-    align-items: center;
-    /* margin-bottom: 50px; tirei isso porque separava as coisas do header*/ 
-    justify-content: space-around; 
+  --focus-ring: var(--color-ipe);
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 84px;
+  padding: 14px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 40px;
+  background: var(--color-slate);
+  color: var(--color-white);
+  border-bottom: 4px solid var(--color-green);
+}
+
+/* Régua linimétrica pendurada na borda inferior */
+header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: var(--ruler-green) repeat-x left top;
+  pointer-events: none;
 }
 
 .logo {
-    font-size: 40px;
-    font-weight: bold;
-    font-family: var(--font-lora);
-    text-transform: uppercase;
-    position: relative;
-    left: 40px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-lora);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Marcador de nível: a barra amarela lembra o ponteiro de uma régua d'água */
+.logo::before {
+  content: "";
+  width: 6px;
+  height: 0.9em;
+  margin-right: 14px;
+  background: var(--color-ipe);
 }
 
 #logo-text {
-    text-decoration: none;
-    color: var(--color-slate);
+  color: var(--color-green);
+  text-decoration: none;
 }
 
 .nav-bar {
-    font-family: var(--font-dm);
-    right: 10%;
-    display: flex;
-    justify-content: end;
-    gap: 35px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 30px;
+  font-family: var(--font-hanken);
 }
 
 .nav-bar a {
-    position: relative;
-    transition: all 0.2s;
-    outline: none;
-    border: none;
+  padding: 10px 0 7px;
+  color: var(--color-white);
+  border-bottom: 3px solid transparent;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
-.nav-bar a::after {
-    content: '';
-    display: block;
-    width: 0;
-    height: 1px;
-    background: var(--color-slate);
-    transition: width 0.2s ease;
-    position: absolute;
-    left: 0;
-    bottom: 0;
+.nav-bar a.highlighted-nav-link {
+  color: var(--color-green);
+  border-bottom-color: var(--color-ipe);
+  font-weight: 800;
 }
 
-.nav-bar a:hover::after {
+@media (max-width: 720px) {
+  header {
+    justify-content: flex-start;
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  .nav-bar {
     width: 100%;
-}
-
-.nav-bar * {
-    color: var(--color-slate);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.highlighted-nav-link {
-    font-weight: bold;
-}
-
-.nav-bar > .highlighted-nav-link::after {
-     width: 100%;
+    justify-content: flex-start;
+    gap: 0 22px;
+  }
 }

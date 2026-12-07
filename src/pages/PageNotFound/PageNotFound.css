@@ -1,0 +1,24 @@
+/* A página só renderiza um <p>; ele vira um aviso de "404" no estilo de placa */
+.centered-layout > p {
+  align-self: center;
+  width: min(100% - 2 * var(--gutter), 480px);
+  padding: 32px 32px 36px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  border-top: 8px solid var(--color-clay);
+  border-radius: var(--radius);
+  font-family: var(--font-lora);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+}
+
+.centered-layout > p::before {
+  content: "404";
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-zure);
+  font-size: clamp(4.5rem, 3rem + 8vw, 7rem);
+  line-height: 1;
+}

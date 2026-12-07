@@ -24,15 +24,15 @@ const DEFAULT_DATA = {
 
 const DEFAULT_OPTIONS = {
     scales: {
-        x: { ticks: { color: 'rgb(16,42,59)' }, grid: { color: 'rgba(248,250,252,0)' } },
-        y: { ticks: { color: 'rgb(16,42,59)' }, grid: { color: 'rgba(16,42,59,0.6)' } },
+        x: { ticks: { color: 'rgb(16,42,59)', font: { family: "DM Sans "} }, grid: { color: 'rgba(248,250,252,0)' } },
+        y: { ticks: { color: 'rgb(16,42,59)', font: { family: "DM Sans "} }, grid: { color: 'rgba(16,42,59,0.6)' } },
     },
     maintainAspectRatio: false,
     responsive: true,
     plugins: {
         legend: {
             position: 'bottom',
-            labels: { color: 'white', font: { size: 14 } }
+            labels: { color: 'white', font: { size: 14, family: "DM Sans" } }
         }
     }
 }

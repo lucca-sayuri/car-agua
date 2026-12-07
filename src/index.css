@@ -1,29 +1,343 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 
+/* ==========================================================================
+   CarÁgua — Fundação visual
+   --------------------------------------------------------------------------
+   Conceito: "carta náutica do litoral norte". A Serra do Mar encontra o
+   Atlântico em Caraguatatuba; o site fala de água, rios e saneamento.
+
+   Paleta (regra 60-30-10):
+   - 60%  Areia / papel ......... fundo e superfícies de leitura (neutro quente)
+   - 30%  Mar profundo, azul e
+          água rasa ............. estrutura, navegação, painéis (análogas frias)
+   - 10%  Verde-mata e ipê ...... marca e ação  (ipê = complementar do azul)
+          Barro caiçara ......... só para perigo / exclusão / denúncia
+
+   Motivo gráfico: a "régua linimétrica" (régua de nível de rio), usada em
+   header, footer e divisórias. Faz ponte com o tema: drenagem e enchentes.
+
+   Sem gradientes, sem efeitos de hover. Estados: foco, ativo, desativado.
+   ========================================================================== */
+
 :root {
-  --font-dm: "DM Sans", sans-serif;
-  --font-lora: "Lora";
-  --font-hanken: "Hanken Grotesk", sans-serif;
-  --font-fira: "Fira Code", monospace;
-  --color-green: rgb(87 204 152);
-  --color-slate: rgb(16 42 59);
-  --color-zure: rgb(35 86 120);
-  --color-white: rgb(248, 250, 252);
-  --color-cian: rgb(55, 163, 165);
+  /* Tipografia */
+  --font-dm: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-lora: "Lora", Georgia, "Times New Roman", serif;
+  --font-hanken: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-fira: "Fira Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Cores já usadas no projeto (nomes mantidos para não quebrar nada) */
+  --color-slate: #102a3b;   /* mar profundo — também é a cor do texto */
+  --color-zure: #235678;    /* azul atlântico */
+  --color-cian: #37a3a5;    /* água rasa */
+  --color-green: #57cc98;   /* verde-mata (marca) */
+  --color-white: #f8fafc;   /* espuma — texto sobre fundos escuros */
+
+  /* Cores novas */
+  --color-ink: var(--color-slate);
+  --color-muted: #4f6573;      /* texto secundário (5,2:1 sobre areia) */
+  --color-sand: #f3ecdd;       /* areia: fundo da página */
+  --color-paper: #fbf8f0;      /* papel: cartões e áreas de leitura */
+  --color-line: #c9bc9c;       /* fios e bordas sobre areia */
+  --color-foam: #dcefe6;       /* espuma esverdeada: realces suaves */
+  --color-ipe: #e9b23e;        /* ipê-amarelo: destaque e ação */
+  --color-ipe-tint: #fbebc0;
+  --color-ipe-ink: #5a3c00;
+  --color-clay: #b8432b;       /* barro caiçara: perigo */
+  --color-clay-tint: #f7ddd5;
+  --color-clay-ink: #6e1f10;
+  --color-forest: #17694b;     /* verde-mata escuro: texto verde sobre claro */
+  --color-chart: #2b9396;      /* fundo dos gráficos (equilibra legenda branca e eixos escuros) */
+
+  /* Escala tipográfica (razão ~1,25) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem);
+
+  /* Espaço, formas e largura */
+  --radius: 4px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --page-max: 1120px;
+
+  /* Régua linimétrica (SVG embutido, cor a cor) */
+  --ruler-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%2357cc98' d='M0 0h2v14H0zM10 0h1v6h-1zM20 0h1v9h-1zM30 0h1v6h-1z'/%3E%3C/svg%3E");
+  --ruler-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23102a3b' d='M0 0h2v14H0zM10 0h1v6h-1zM20 0h1v9h-1zM30 0h1v6h-1z'/%3E%3C/svg%3E");
+  --ruler-sand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23f3ecdd' d='M0 0h2v14H0zM10 0h1v6h-1zM20 0h1v9h-1zM30 0h1v6h-1z'/%3E%3C/svg%3E");
 }
 
-body {
-  background-color: #c8f9cc;
+/* ---------- Reset e base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 * {
-  margin: 0px;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-dm);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-lora);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
 p {
-  font-family: var(--font-dm)
+  font-family: var(--font-dm);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-zure);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+hr {
+  border: 0;
+  border-top: 1.5px solid var(--color-line);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+::selection {
+  background: var(--color-ipe);
+  color: var(--color-slate);
+}
+
+/* Foco visível e acessível. Contêineres escuros trocam --focus-ring para o ipê. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring, var(--color-zure));
+  outline-offset: 3px;
+}
+
+/* Feedback de clique (sem hover) */
+button:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Autenticação — Login, Cadastro, Recuperar e Redefinir senha
+   (estilos compartilhados; os arquivos de cada página guardam só o específico)
+   ========================================================================== */
+
+.login-area,
+.register-area,
+.recover-area,
+.reset-area {
+  width: 100%;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-box,
+.register-box,
+.recover-box,
+.reset-box {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 0 32px 32px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Faixa de título que sangra até as bordas do cartão */
+.login-box h1,
+.register-box h1,
+.recover-box h1,
+.reset-box h1 {
+  --focus-ring: var(--color-ipe);
+  margin: 0 -32px;
+  padding: 22px 32px 18px;
+  background: var(--color-zure);
+  color: var(--color-white);
+  border-bottom: 6px solid var(--color-ipe);
+  font-size: var(--text-xl);
+  letter-spacing: 0.08em;
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) label {
+  margin-top: 10px;
+  font-family: var(--font-hanken);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #fffdf8;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-muted);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) input:focus {
+  border-color: var(--color-zure);
+  outline: 3px solid var(--color-ipe);
+  outline-offset: 1px;
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) input::placeholder {
+  color: #66767f;
+  font-weight: 400;
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) button {
+  margin-top: 20px;
+  padding: 14px 24px;
+  width: 100%;
+  background: var(--color-green);
+  color: var(--color-slate);
+  border: 2px solid var(--color-slate);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Mensagens de erro e sucesso (com ou sem classe) */
+:is(.form-login, .form-register, .form-recover, .form-reset) [role="alert"],
+.form-alert {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--color-clay-tint);
+  color: var(--color-clay-ink);
+  border-left: 5px solid var(--color-clay);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+:is(.form-login, .form-register, .form-recover, .form-reset) [role="status"],
+.form-status {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--color-foam);
+  color: #0d4130;
+  border-left: 5px solid var(--color-forest);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.login-redirects,
+.register-redirects,
+.recover-redirects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+}
+
+.login-redirects a,
+.register-redirects a,
+.recover-redirects a {
+  color: var(--color-zure);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .login-box,
+  .register-box,
+  .recover-box,
+  .reset-box {
+    padding: 0 20px 24px;
+  }
+
+  .login-box h1,
+  .register-box h1,
+  .recover-box h1,
+  .reset-box h1 {
+    margin: 0 -20px;
+    padding: 18px 20px 14px;
+  }
 }

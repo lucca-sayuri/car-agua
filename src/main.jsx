@@ -15,14 +15,13 @@ import "./index.css";
 import CenteredLayout from "./layouts/CenteredLayout/CenteredLayout";
 import RecoverPassword from "./pages/RecoverPassword/RecoverPassword";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
+import ModerationPanel from "./pages/Moderation/ModerationPanel";
 
-//Y: até já daria pra trancar as outras páginas se !tiverlogado mas isso dificultaria os tests;
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* L: estou tentando fazer várias rotas pro info, e cada uma vai mudar a navbar especifica do info (tá no canva) e também mudar o texto/graficos, mas vou tentar arrumar amanhã */}
           <Route element={<CenteredLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/info/:infoTab" element={<Info />} />
@@ -34,12 +33,10 @@ createRoot(document.getElementById("root")).render(
             <Route path="/noticias" element={<News />} />
             <Route path="/cadastro" element={<Register />} />
             <Route path="/perfil/:userid" element={<Profile />} />
-            <Route path="*" element={<PageNotFound />} />
-            <Route path="/" element={<Home />} />
-            <Route path="/info/:infoTab" element={<Info />} />
-            <Route path="/login" element={<Login />} />
             <Route path="/recuperar-senha" element={<RecoverPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/moderacao" element={<ModerationPanel />} />
+            <Route path="*" element={<PageNotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

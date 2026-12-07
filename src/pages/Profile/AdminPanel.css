@@ -1,232 +1,246 @@
 .admin-area {
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 80px;
-    width: 75%;
+  width: min(960px, 100%);
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .panel-title {
-    margin-top: 40px;
-    margin-bottom: -70px;
+  padding-bottom: 20px;
+  background: var(--ruler-ink) repeat-x left bottom;
+  border-bottom: 2px solid var(--color-ink);
+  font-size: var(--text-2xl);
 }
 
+/* Cada bloco de administração é uma "ficha" em papel */
 .admin-panel {
-    background-color: var(--color-zure);
-    color: var(--color-white);
-    padding: 16px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-dm);
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-top: 6px solid var(--color-zure);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-size: var(--text-base);
 }
 
 .admin-panel h3 {
-    font-size: 22px;
-    margin-bottom: 8px;
+  margin: 20px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--color-line);
+  font-size: var(--text-xl);
+}
+
+.admin-panel h3:first-child {
+  margin-top: 0;
 }
 
 .admin-panel label {
-    font-size: 20px;
-    font-family: var(--font-lora);
-    font-weight: bold;
-    margin-top: 20px;
-    margin-bottom: 4px;
+  margin-top: 12px;
+  margin-bottom: 2px;
+  font-family: var(--font-hanken);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.news-input {
-    margin-top: 5px;
-    background-color: var(--color-cian);
-    border-radius: 12px;
-    border: none;
-    outline: none;
-    padding: 5px 8px;
-    font-family: var(--font-dm);
-    font-weight: 500;
-    color: var(--color-white);
+/* Campos (escopados ao painel: nada vaza para o resto do site) */
+.admin-panel :is(input, textarea, select),
+.news-input,
+.graph-title-input,
+.chart-order {
+  padding: 9px 12px;
+  background: #fffdf8;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-muted);
+  border-radius: var(--radius);
+  font-family: var(--font-dm);
+  font-size: var(--text-base);
 }
 
-.news-input::placeholder {
-    color: #5dd2d4;
-}
-
+.admin-panel :is(input, textarea, select):focus,
 .news-input:focus {
-    background-color: #5dcbcd;
-    color: var(--color-slate);
-    outline-width: 2px;
-    outline-style: solid;
-    outline-color: var(--color-white);
+  border-color: var(--color-zure);
+  outline: 3px solid var(--color-ipe);
+  outline-offset: 1px;
 }
 
-.form-button {
-    background-color: var(--color-green);
-    border: none;
-    border-radius: 5px;
-    color: var(--color-white);
-    font-family: var(--font-dm);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 4px 8px;
-    font-weight: 500;
+.admin-panel ::placeholder,
+.news-input::placeholder {
+  color: #66767f;
 }
 
-.form-button:hover {
-    background-color: #3fa392;
+.admin-panel input[type="file"] {
+  padding: 8px;
+  border-style: dashed;
 }
 
-.create-button {
-    max-width: 50%;
-    justify-self: center;
-    padding: 8px 100px;
-    font-size: 18px;
-    border-radius: 16px;
-}
-
-.admin-panel figure {
-    max-width: 320px;
-    margin: 0;
-    position: relative;
-}
-
-.admin-panel img {
-    width: 100%;
-    border-radius: 4px;
-    object-fit: cover;
-}
-
-.remove-image {
-    position: absolute;
-    right: 8px;
-    top: 8px;
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    text-align: center;
-    border: none;
-    background-color: black;
-    opacity: 0.66;
-    color: var(--color-white);
-    cursor: pointer;
-    font-size: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.lil-button {
-    margin: 0px 6px;
-}
-
-.cancel-edit {
-    background-color: rgb(233, 32, 75);
-    max-width: 50%;
-    justify-self: center;
-}
-
-.cancel-edit:hover {
-    background-color: rgb(199, 61, 107);
-}
-
-.edit-info {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 12px;
-    align-items: center;
-}
-
-.edit-info textarea, input {
-    font: var(--font-dm);
-    outline: none;
-    border: none;
-    border-radius: 8px;
-    background-color: var(--color-cian);
-    color: var(--color-white);
-}
-
-.edit-info textarea:focus, input:focus {
-    background-color: #5dd2d4;
-    color: var(--color-slate);
-    outline: 3px;
-    outline-color: var(--color-white);
-    outline-style: solid;
-}
-
-.edit-info textarea::placeholder, input::placeholder {
-    color: #5dcbcd;
-}
-
-.edit-info textarea {
-    resize: none;
-    field-sizing: content;
-    min-height: fit-content;
-    padding: 4px 8px;
-    font-weight: 450;
-}
-
-.edit-info input {
-    font-size: 18px;
-    font-family: var(--font-lora);
-    font-weight: bold;
-    padding: 8px;
-    width: 50%;
-    text-align: center;
-}
-
-.edit-info button {
-    background-color: var(--color-green);
-    font-family: var(--font-lora);
-    font-weight: bold;
-    color: var(--color-white);
-    width: 50%;
-    justify-self: center;
-    padding: 10px 20px;
-    font-size: 20px;
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-}
-
-.new-graph {
-    width: 30%;
-    align-self: center;
-    font-family: var(--font-dm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 10px;
-    font-size: 16px;
-    font-weight: bold;
-    gap: 6px;
-    border-radius: 8px;
-    border: none;
-    background-color: var(--color-green);
-    color: var(--color-white);
-    cursor: pointer;
-    margin-bottom: 12px;
-}
-
-.new-graph:hover {
-    background-color: #3fa392;
+.admin-panel textarea {
+  resize: vertical;
+  min-height: 5.5em;
 }
 
 .graph-title-input {
-    font-size: 18px;
-    font-family: var(--font-lora);
-    font-weight: bold;
-    padding: 6px 10px;
-    width: 50%;
-    justify-self: left;
+  width: 100%;
+  max-width: 520px;
+  font-family: var(--font-lora);
+  font-weight: 700;
 }
 
 .chart-order {
-    padding: 4px 10px;
-    width: fit-content;
+  width: 110px;
 }
 
 .json-input {
-    background-color: var(--color-slate);
-    resize: none;
-    color: var(--color-white);
-    font-family: var(--font-fira);
+  background: var(--color-slate);
+  color: var(--color-white);
+  border-color: var(--color-slate);
+  font-family: var(--font-fira);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.admin-panel figure {
+  position: relative;
+  max-width: 320px;
+  margin: 4px 0;
+}
+
+.admin-panel figure img {
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.remove-image {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-slate);
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  font-size: var(--text-base);
+}
+
+/* Botões do painel */
+.form-button {
+  padding: 8px 16px;
+  background: var(--color-green);
+  color: var(--color-slate);
+  border: 2px solid var(--color-slate);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.create-button {
+  align-self: flex-start;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 11px 36px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.lil-button {
+  margin: 4px 0 0 8px;
+  padding: 4px 12px;
+  font-size: var(--text-xs);
+}
+
+.cancel-edit {
+  align-self: flex-start;
+  justify-self: start;
+  background: var(--color-clay);
+  color: #fff;
+  border-color: var(--color-clay-ink);
+}
+
+.new-graph {
+  align-self: flex-start;
+  justify-self: start;
+  margin-bottom: 12px;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-green);
+  color: var(--color-slate);
+  border: 2px solid var(--color-slate);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* Formulário dos textos da página Info */
+.edit-info {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.edit-info textarea {
+  min-height: 8em;
+  field-sizing: content;
+  resize: vertical;
+}
+
+.edit-info input {
+  font-family: var(--font-lora);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.edit-info button {
+  align-self: flex-start;
+  padding: 10px 32px;
+  background: var(--color-green);
+  color: var(--color-slate);
+  border: 2px solid var(--color-slate);
+  border-radius: var(--radius);
+  font-family: var(--font-hanken);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Listas de itens existentes */
+.admin-panel ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.admin-panel li {
+  margin: 0 !important;
+  padding: 12px 14px;
+  background: #fffdf8;
+  border: 1px solid var(--color-line);
+  border-left: 5px solid var(--color-cian);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }

@@ -8,6 +8,8 @@ import LineChart from '../../components/LineChart/LineChart'
 import { useParams } from 'react-router'
 import { useEffect, useState } from 'react'
 import { fetchInfoCharts } from '../../lib/infoContent'
+import { fetchClimate, computeAlert } from '../../lib/climate'
+import ClimateAlert from '../../components/ClimateAlert/ClimateAlert'
 
 function renderChart(chart) {
     const data = chart.data // jsonb já vem como objeto
@@ -22,6 +24,10 @@ export default function Info() {
     const [charts, setCharts] = useState([])
     const [loading, setLoading] = useState(true)
     const [err, setErr] = useState('')
+    const [alert, setAlert] = useState(null)
+    useEffect(() => {
+        fetchClimate().then(c => setAlert(computeAlert(c))).catch(() => { })
+    }, [])
 
     useEffect(() => {
         let ignore = false
@@ -34,9 +40,15 @@ export default function Info() {
     }, [infoTab])
 
     return (
+
         <div className="info-area">
+
             <InfoNav />
             <InfoText />
+
+            {alert?.level === 'high' && infoTab === 'drenagem' && (
+                <div className="info-alert">{alert.title} — {alert.message}</div>
+            )}
 
             <div className="data-title">
                 <h2>DADOS DE CARAGUATATUBA — {infoTab.toUpperCase()}</h2>

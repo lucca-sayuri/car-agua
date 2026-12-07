@@ -28,14 +28,15 @@ const EMPTY_FORM = {
 }
 
 export default function AdminPanel() {
-    const { user, profile, isAdmin } = useAuth()
+    const { user, profile, isAdmin, isModerator } = useAuth()
 
     // 🛡️ GUARD: se não for admin de verdade, NÃO renderiza nada
+    // linha do guard:
     const allowed = Boolean(
-        isAdmin &&
+        (isAdmin || isModerator) &&      // <-- admin OU moderator
         user?.id &&
         profile?.id === user.id &&
-        profile?.role === 'admin'
+        (profile?.role === 'admin' || profile?.role === 'moderator')
     )
 
     const [news, setNews] = useState([])
