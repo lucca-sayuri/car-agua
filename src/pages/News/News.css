@@ -73,3 +73,17 @@
     grid-template-columns: 1fr 1fr 1fr;
     gap: 80px;
 }
+
+.news-empty {
+    width: 60%;
+    background: var(--color-zure);
+    color: var(--color-white);
+    border-radius: 12px;
+    padding: 40px 32px;
+    text-align: center;
+    font-family: var(--font-dm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.news-empty strong { font-family: var(--font-lora); font-size: 20px; }

@@ -27,3 +27,28 @@
 .climate-medium { border: 2px solid #ffcf5a; }
 .climate-loading, .climate-err { font-family: var(--font-dm); opacity: .8; padding: 8px; }
 .climate-err { color: #c0392b; }
+
+.climate-box {
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px 18px;
+    background-color: var(--color-zure);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-dm);
+    box-sizing: border-box;
+}
+.climate-now { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.climate-alert {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 8px; padding: 10px 14px; font-size: 14px;
+}
+.climate-alert strong { font-family: var(--font-lora); }
+.climate-alert p { margin-top: 4px; line-height: 1.45; }
+.climate-high   { border: 2px solid #ff5a5a; }
+.climate-medium { border: 2px solid #ffcf5a; }
+.climate-loading, .climate-err { font-family: var(--font-dm); opacity: .8; padding: 8px; }
+.climate-err { color: #ffb3b3; }

@@ -105,3 +105,14 @@
 .delete-btn { background: rgb(233,32,75); color: var(--color-white); }
 .delete-btn:hover { background: rgb(199,61,107); }
 .post-err { color: #ffb3b3; font-size: 13px; padding: 0 10px 8px; }
+
+.post-status {
+    font-family: var(--font-dm);
+    font-size: 13px;
+    padding: 4px 10px;
+    margin: 0 10px 6px;
+    border-radius: 6px;
+    width: fit-content;
+}
+.post-status-pendente { background: #ffcf5a; color: #5a3c00; }
+.post-status-rejeitado { background: #ffb3b3; color: #7a1010; }

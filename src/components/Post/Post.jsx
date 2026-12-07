@@ -9,24 +9,34 @@ import './Post.css'
 export default function Post({ id, pfp, name, email, time, date, text, image, onDeleted }) {
     const { user, isAuthenticated, canModerate } = useAuth()
     const navigate = useNavigate()
+    const [info, setInfo] = useState('')
     const [reporting, setReporting] = useState(false)
     const [reported, setReported] = useState(false)
     const [err, setErr] = useState('')
 
     async function handleReport() {
-        if (!isAuthenticated) { navigate('/login'); return }
-        if (!confirm('Denunciar esta publicação para moderação?')) return
-        setReporting(true)
-        setErr('')
-        try {
-            await reportPost(id, user.id)
+    if (!isAuthenticated) { navigate('/login'); return }
+    if (!confirm('Denunciar esta publicação para moderação?')) return
+    
+    setReporting(true)
+    setErr('')
+
+    try {
+        await reportPost(id, user.id)
+        setReported(true)
+    } catch (e) {
+        // Se já foi denunciado, marca como denunciado na UI
+        // e mostra uma mensagem informativa (não um erro vermelho)
+        if (e.message?.includes('já denunciou')) {
             setReported(true)
-        } catch (e) {
+            setErr('')  // limpa qualquer erro anterior
+        } else {
             setErr(e.message || 'Não foi possível denunciar.')
-        } finally {
-            setReporting(false)
         }
+    } finally {
+        setReporting(false)
     }
+}
 
     async function handleDelete() {
         if (!canModerate) return
@@ -42,6 +52,12 @@ export default function Post({ id, pfp, name, email, time, date, text, image, on
     return (
         <div className="post-card">
             <div className="post-top">
+                {status && status !== 'aprovado' && (
+                    <div className={`post-status post-status-${status}`}>
+                        {status === 'pendente' && '⏳ Aguardando moderação'}
+                        {status === 'rejeitado' && '🚫 Rejeitado pela moderação'}
+                    </div>
+                )}
                 <figure className="post-pfp"><img src={pfp} alt="pfp" /></figure>
                 <div className="post-user">
                     <p className="post-name">{name}</p>

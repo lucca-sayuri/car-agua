@@ -40,11 +40,10 @@ export default function Info() {
     }, [infoTab])
 
     return (
+
         <div className="info-area">
+
             <InfoNav />
-            <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '12px 0' }}>
-                <ClimateAlert />
-            </div>
             <InfoText />
 
             {alert?.level === 'high' && infoTab === 'drenagem' && (

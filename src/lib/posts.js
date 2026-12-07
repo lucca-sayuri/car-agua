@@ -35,14 +35,23 @@ export function mapPost(row) {
 // --- LEITURA ---
 
 // Mural público: só posts aprovados (ou todos, se for moderador/admin)
-export async function fetchPosts(search = '', { includeAll = false } = {}) {
+export async function fetchPosts(search = '', { includeAll = false, currentUserId = null } = {}) {
     let query = supabase
         .from('posts')
         .select('*')
         .order('data_criacao', { ascending: false })
         .limit(100)
 
-    if (!includeAll) query = query.eq('status', 'aprovado')
+    if (!includeAll) {
+        // aprovados + (se logado) os próprios pendentes/rejeitados
+        if (currentUserId) {
+            query = query.or(
+                `status.eq.aprovado,user_id.eq.${currentUserId}`
+            )
+        } else {
+            query = query.eq('status', 'aprovado')
+        }
+    }
 
     const term = search.trim().replace(/[,()"\\*%]/g, ' ').trim()
     if (term) {
@@ -128,7 +137,15 @@ export async function reportPost(postId, reporterId, reason = '') {
     const { error } = await supabase
         .from('post_reports')
         .insert({ post_id: Number(postId), reporter_id: reporterId, reason })
-    if (error) throw error
+
+    if (error) {
+        // 23505 = unique_violation no PostgreSQL
+        // significa que o mesmo usuário já denunciou este post
+        if (error.code === '23505') {
+            throw new Error('Você já denunciou esta publicação. Aguarde a análise da moderação.')
+        }
+        throw error
+    }
 }
 
 export async function setPostStatus(id, status) {

@@ -37,17 +37,28 @@ export default function News() {
             </div>
 
             {loading ? <p>Carregando…</p> : (
-                <section className='news-grid'>
-                    {filtered.map(n => (
-                        <NewsCard
-                            key={n.id}
-                            image={n.image_url || placeholder}
-                            title={n.title}
-                            source={n.source_url || '#'}
-                            desc={n.description}
-                        />
-                    ))}
-                </section>
+                filtered.length === 0 ? (
+                    <div className="news-empty">
+                        <p><strong>Nenhuma notícia por aqui ainda.</strong></p>
+                        <p>
+                            {q
+                                ? 'Nenhum resultado para sua busca. Tente outro termo.'
+                                : 'Em breve publicaremos notícias sobre saneamento, meio ambiente e infraestrutura de Caraguatatuba.'}
+                        </p>
+                    </div>
+                ) : (
+                    <section className='news-grid'>
+                        {filtered.map(n => (
+                            <NewsCard
+                                key={n.id}
+                                image={n.image_url || placeholder}
+                                title={n.title}
+                                source={n.source_url || '#'}
+                                desc={n.description}
+                            />
+                        ))}
+                    </section>
+                )
             )}
         </div>
     )
