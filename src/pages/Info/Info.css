@@ -28,3 +28,13 @@
     grid-auto-rows: minmax(0, 100%);
     gap: 80px;
 }
+
+.info-alert {
+    width: 75%;
+    background: #ffe2e2;
+    border-left: 6px solid #c0392b;
+    color: #7a1a10;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: var(--font-dm);
+}

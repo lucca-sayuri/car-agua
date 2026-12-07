@@ -1,65 +1,81 @@
-import './Post.css'
+// src/components/Post/Post.jsx
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { FaTrash } from 'react-icons/fa6'
+import { FaFlag } from 'react-icons/fa6'
 import { useAuth } from '../../context/AuthContext'
-import { deletePost } from '../../lib/posts'
+import { reportPost, deletePost } from '../../lib/posts'
+import './Post.css'
 
-export default function Post(props) {
-    const { isAdmin } = useAuth()
+export default function Post({ id, pfp, name, email, time, date, text, image, onDeleted }) {
+    const { user, isAuthenticated, canModerate } = useAuth()
     const navigate = useNavigate()
+    const [reporting, setReporting] = useState(false)
+    const [reported, setReported] = useState(false)
+    const [err, setErr] = useState('')
 
-    async function handleDelete(e) {
-        e.preventDefault()          // não navega pro post
-        e.stopPropagation()         // não deixa o Link capturar
-
-        if (!confirm('Excluir este post?')) return
-
+    async function handleReport() {
+        if (!isAuthenticated) { navigate('/login'); return }
+        if (!confirm('Denunciar esta publicação para moderação?')) return
+        setReporting(true)
+        setErr('')
         try {
-            await deletePost(props.id)
-            props.onDeleted?.(props.id)   // avisa o pai (Mural)
-        } catch (err) {
-            alert(err.message || 'Não foi possível excluir o post.')
+            await reportPost(id, user.id)
+            setReported(true)
+        } catch (e) {
+            setErr(e.message || 'Não foi possível denunciar.')
+        } finally {
+            setReporting(false)
+        }
+    }
+
+    async function handleDelete() {
+        if (!canModerate) return
+        if (!confirm('Excluir este post?')) return
+        try {
+            await deletePost(id)
+            onDeleted?.(id)
+        } catch (e) {
+            setErr(e.message)
         }
     }
 
     return (
-        <Link className='post-link' to={{ pathname: `/mural/${props.id}` }} state={{ props }}>
-            <div className="mural-post">
-                <div className='post-top'>
-                    <figure className='post-pfp'>
-                        <img src={props.pfp} alt={props.name} />
-                    </figure>
-                    <div className='post-user'>
-                        <p className='user-name'>{props.name}</p>
-                        <p className='user-email greyed-out'>{props.email}</p>
-                    </div>
-
-                    <div className='date-time greyed-out'>
-                        <p className='post-time'>{props.time}</p>
-                        <p className='post-date'>{props.date}</p>
-                    </div>
-
-                    {isAdmin && (
-                        <button
-                            type="button"
-                            className="post-delete"
-                            title="Excluir post"
-                            onClick={handleDelete}
-                        >
-                            <FaTrash/>
-                        </button>
-                    )}
+        <div className="post-card">
+            <div className="post-top">
+                <figure className="post-pfp"><img src={pfp} alt="pfp" /></figure>
+                <div className="post-user">
+                    <p className="post-name">{name}</p>
+                    <p className="post-email greyed-out">{email}</p>
                 </div>
-
-                <div className='post-bottom'>
-                    <p className='post-text'>{props.text}</p>
-                    {props.image && (
-                        <figure className='post-image'>
-                            <img src={props.image} alt="image" />
-                        </figure>
-                    )}
+                <div className="post-date greyed-out">
+                    <p>{time}</p><p>{date}</p>
                 </div>
             </div>
-        </Link>
+
+            <div className="post-body">
+                <Link to={`/mural/${id}`} className="post-link">
+                    <p className="post-text">{text}</p>
+                    {image && <figure className="post-image"><img src={image} alt="post" /></figure>}
+                </Link>
+            </div>
+
+            <div className="post-actions">
+                <button
+                    type="button"
+                    className="report-btn"
+                    onClick={handleReport}
+                    disabled={reporting || reported}
+                    title="Denunciar publicação"
+                >
+                    <FaFlag /> {reported ? 'Denunciado' : reporting ? 'Enviando…' : 'Denunciar'}
+                </button>
+                {canModerate && (
+                    <button type="button" className="delete-btn" onClick={handleDelete}>
+                        Excluir
+                    </button>
+                )}
+            </div>
+            {err && <p className="post-err">{err}</p>}
+        </div>
     )
 }

@@ -11,19 +11,11 @@ export const AuthProvider = ({ children }) => {
     const reqIdRef = useRef(0)
 
     async function loadProfile(userId) {
-        if (!userId) {
-            setProfile(null)
-            return
-        }
-
+        if (!userId) { setProfile(null); return }
         const myReq = ++reqIdRef.current
-
         try {
             const p = await fetchProfile(userId)
-
-            // descarta resposta se uma requisição mais nova começou
             if (myReq !== reqIdRef.current) return
-
             setProfile(p)
         } catch (e) {
             if (myReq !== reqIdRef.current) return
@@ -34,35 +26,20 @@ export const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         let ignore = false
-
         supabase.auth.getSession().then(({ data }) => {
             if (ignore) return
-
             const s = data?.session ?? null
             setSession(s)
-
-            loadProfile(s?.user?.id).finally(() => {
-                if (!ignore) setLoading(false)
-            })
+            loadProfile(s?.user?.id).finally(() => { if (!ignore) setLoading(false) })
         })
-
-        const { data: { subscription } } = supabase.auth.onAuthStateChange(
-            (event, newSession) => {
-                if (ignore) return
-
-                // só reage a eventos que mudam o usuário
-                if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return
-
-                setSession(newSession)
-                setProfile(null) // ← LIMPA antes de recarregar (evita race)
-                loadProfile(newSession?.user?.id)
-            }
-        )
-
-        return () => {
-            ignore = true
-            subscription.unsubscribe()
-        }
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
+            if (ignore) return
+            if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return
+            setSession(newSession)
+            setProfile(null)
+            loadProfile(newSession?.user?.id)
+        })
+        return () => { ignore = true; subscription.unsubscribe() }
     }, [])
 
     const login = async (email, password) => {
@@ -70,13 +47,11 @@ export const AuthProvider = ({ children }) => {
         if (error) throw error
         return data
     }
-
     const logout = async () => {
         const { error } = await supabase.auth.signOut()
         if (error) throw error
         setProfile(null)
     }
-
     const refreshProfile = async () => {
         const { data } = await supabase.auth.getUser()
         await loadProfile(data?.user?.id)
@@ -85,26 +60,20 @@ export const AuthProvider = ({ children }) => {
     const user = session?.user ?? null
     const isAuthenticated = Boolean(user)
 
-    const isAdmin = Boolean(
-        user?.id &&
-        profile?.id === user.id &&
-        profile?.role === 'admin'
+    const isAdmin = Boolean(user?.id && profile?.id === user.id && profile?.role === 'admin')
+    // NOVO: moderador é admin OU moderador (admin também pode moderar)
+    const isModerator = Boolean(
+        user?.id && profile?.id === user.id &&
+        (profile?.role === 'moderator' || profile?.role === 'admin')
     )
+    const canModerate = isAdmin || isModerator
 
     return (
-        <AuthContext.Provider
-            value={{
-                user,
-                session,
-                profile,
-                isAuthenticated,
-                isAdmin,
-                loading,
-                login,
-                logout,
-                refreshProfile,
-            }}
-        >
+        <AuthContext.Provider value={{
+            user, session, profile, isAuthenticated,
+            isAdmin, isModerator, canModerate,
+            loading, login, logout, refreshProfile,
+        }}>
             {children}
         </AuthContext.Provider>
     )

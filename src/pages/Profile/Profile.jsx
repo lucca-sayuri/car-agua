@@ -13,6 +13,8 @@ import {
     fetchProfile,
 } from '../../lib/profiles'
 import AdminPanel from './AdminPanel'
+import { getRoleLabel } from '../../lib/profiles'
+import { Link } from 'react-router'
 
 export default function Profile() {
     const { user, isAdmin, refreshProfile, logout } = useAuth()
@@ -71,8 +73,13 @@ export default function Profile() {
         profile?.role === 'admin'
     )
 
+    const isRealMod = Boolean(
+        user?.id && profile?.id === user.id &&
+        (profile?.role === 'admin' || profile?.role === 'moderator')
+    )
+
     const canEdit = isOwnProfile && !isRealAdmin
-    const canSeeAdminPanel = isOwnProfile && isRealAdmin && isAdmin
+    const canSeeAdminPanel = isOwnProfile && isRealMod
 
     function insertProfilePicture() {
         const curFiles = pfpInsertRef.current.files
@@ -231,7 +238,7 @@ export default function Profile() {
 
                     <p style={{ marginTop: 16, opacity: 0.7 }}>
                         {profile.email} —{' '}
-                        {isRealAdmin ? 'Administrador' : 'Usuário'}
+                        {getRoleLabel(profile.role)}
                     </p>
                 </div>
 
@@ -258,6 +265,12 @@ export default function Profile() {
                             Alterar senha
                         </button>
                     </div>
+                )}
+
+                {(isAdmin || profile?.role === 'moderator') && isOwnProfile && (
+                    <Link to="/moderacao" className="profile-confirm-btn" style={{ textDecoration: 'none', textAlign: 'center' }}>
+                        Painel de Moderação
+                    </Link>
                 )}
 
                 {isOwnProfile && (

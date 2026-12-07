@@ -138,3 +138,16 @@
     height: 100%;
     object-fit: cover;
 }
+
+.write-meta {
+    display: flex; align-items: center; gap: 10px;
+    margin: 8px 10px 4px; color: var(--color-white);
+    font-family: var(--font-dm); font-size: 14px;
+}
+.tipo-select {
+    background: var(--color-cian); color: var(--color-white);
+    border: none; border-radius: 999px; padding: 4px 10px;
+    font-family: var(--font-hanken);
+}
+.mod-note { opacity: .7; font-size: 12px; }
+.write-err { color: #ffb3b3; font-size: 13px; padding: 0 10px 6px; }

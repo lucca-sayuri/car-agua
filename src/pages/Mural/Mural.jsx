@@ -86,7 +86,11 @@ export default function Mural() {
                     </div>
                 </div>
 
-                <WriteArea pfp={user?.user_metadata?.avatar_url || placeholder} onPostCreated={handleNewPost} />
+                <WriteArea
+                    pfp={user?.user_metadata?.avatar_url || placeholder}
+                    onPostCreated={handleNewPost}
+                    isTrusted={canModerate}
+                />
 
                 <div className='grid-area'>
                     <div className='mural-grid'>
