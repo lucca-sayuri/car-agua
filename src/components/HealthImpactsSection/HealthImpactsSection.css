@@ -1,0 +1,109 @@
+.health-impacts-section {
+    width: 100%;
+    background-color: var(--color-zure);
+    color: var(--color-white);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: var(--font-dm);
+}
+
+.health-impacts-header h2 {
+    font-family: var(--font-lora);
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: var(--color-white);
+}
+.health-impacts-header p {
+    font-size: 14px;
+    color: #b3ffcc;
+    line-height: 1.4;
+}
+
+.health-impacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.health-impact-card {
+    background-color: var(--color-cian);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.health-impact-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.health-impact-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(233, 32, 75);
+    color: var(--color-white);
+    font-size: 20px;
+}
+
+.health-impact-head h3 {
+    font-family: var(--font-lora);
+    font-size: 18px;
+    color: var(--color-white);
+}
+
+.health-impact-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.health-impact-problem,
+.health-impact-solution {
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.health-impact-problem {
+    background-color: #ffb3b3;
+    color: #7a1010;
+}
+.health-impact-solution {
+    background-color: #b3ffcc;
+    color: #08301f;
+}
+
+.health-impact-label {
+    font-family: var(--font-hanken);
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.health-impact-problem p,
+.health-impact-solution p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: inherit;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .health-impact-body {
+        grid-template-columns: 1fr;
+    }
+}

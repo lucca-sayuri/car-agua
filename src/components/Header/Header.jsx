@@ -17,7 +17,7 @@ export default function Header() {
 
             <nav className="nav-bar">
                 <NavLink to="/" className={navLinkClass}>Início</NavLink>
-                <NavLink to="/info/agua" className={navLinkClass}>Saneamento</NavLink>
+                <NavLink to="/info/agua" className={navLinkClass}>Educação</NavLink>
                 <NavLink to="/noticias" className={navLinkClass}>Notícias</NavLink>
                 <NavLink to="/mural" className={navLinkClass}>Mural</NavLink>
                 {isAuthenticated ? (

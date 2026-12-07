@@ -5,14 +5,16 @@ import GraphCard from '../../components/GraphCard/GraphCard'
 import PiChart from '../../components/PiChart/PiChart'
 import BarChart from '../../components/BarChart/BarChart'
 import LineChart from '../../components/LineChart/LineChart'
+import ImpactsSection from '../../components/ImpactsSection/ImpactsSection'
+import HealthImpactsSection from '../../components/HealthImpactsSection/HealthImpactsSection'  // NOVO
+import HealthyActions from '../../components/HealthyActions/HealthyActions'
 import { useParams } from 'react-router'
 import { useEffect, useState } from 'react'
 import { fetchInfoCharts } from '../../lib/infoContent'
 import { fetchClimate, computeAlert } from '../../lib/climate'
-import ClimateAlert from '../../components/ClimateAlert/ClimateAlert'
 
 function renderChart(chart) {
-    const data = chart.data // jsonb já vem como objeto
+    const data = chart.data
     if (chart.chart_type === 'pie') return <PiChart data={data} />
     if (chart.chart_type === 'bar') return <BarChart data={data} />
     if (chart.chart_type === 'line') return <LineChart data={data} />
@@ -25,8 +27,9 @@ export default function Info() {
     const [loading, setLoading] = useState(true)
     const [err, setErr] = useState('')
     const [alert, setAlert] = useState(null)
+
     useEffect(() => {
-        fetchClimate().then(c => setAlert(computeAlert(c))).catch(() => { })
+        fetchClimate().then(c => setAlert(computeAlert(c))).catch(() => {})
     }, [])
 
     useEffect(() => {
@@ -40,9 +43,7 @@ export default function Info() {
     }, [infoTab])
 
     return (
-
         <div className="info-area">
-
             <InfoNav />
             <InfoText />
 
@@ -70,6 +71,15 @@ export default function Info() {
                     </div>
                 )
             )}
+
+            {/* PROBLEMA AMBIENTAL */}
+            <ImpactsSection infoTab={infoTab} />
+
+            {/* PROBLEMA DE SAÚDE + SOLUÇÃO — específico do pilar */}
+            <HealthImpactsSection infoTab={infoTab} />
+
+            {/* SOLUÇÃO GERAL */}
+            <HealthyActions infoTab={infoTab} />
         </div>
     )
 }

@@ -15,7 +15,7 @@ export default function Footer() {
                     <div className='footer-col'>
                         <h4>Navegação</h4>
                         <NavLink to="/">Início</NavLink>
-                        <NavLink to="/info/agua">Saneamento</NavLink>
+                        <NavLink to="/info/agua">Educação</NavLink>
                         <NavLink to="/noticias">Notícias</NavLink>
                         <NavLink to="/mural">Mural</NavLink>
                         {isAuthenticated
