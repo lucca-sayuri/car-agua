@@ -16,6 +16,7 @@ import CenteredLayout from "./layouts/CenteredLayout/CenteredLayout";
 import RecoverPassword from "./pages/RecoverPassword/RecoverPassword";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
 import ModerationPanel from "./pages/Moderation/ModerationPanel";
+import Weather from "./pages/Weather/Weather"
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -36,6 +37,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="/recuperar-senha" element={<RecoverPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/moderacao" element={<ModerationPanel />} />
+            <Route path="/clima" element={<Weather />} />
             <Route path="*" element={<PageNotFound />} />
           </Route>
         </Routes>

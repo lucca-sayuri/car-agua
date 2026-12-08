@@ -25,6 +25,7 @@ export default function Header() {
                 <NavLink to="/info/agua" className={navLinkClass}>Educação</NavLink>
                 <NavLink to="/noticias" className={navLinkClass}>Notícias</NavLink>
                 <NavLink to="/mural" className={navLinkClass}>Mural</NavLink>
+                <NavLink to="/clima" className={navLinkClass}>Clima</NavLink>
                 {isAuthenticated ? (
                     <NavLink to={`/perfil/${user.id}`} className={navLinkClass}>
                         {profile?.nome?.split(' ')[0] || 'Perfil'}
