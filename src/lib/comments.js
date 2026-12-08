@@ -1,7 +1,6 @@
 import { supabase } from './supabaseClient'
 import placeholder from '../assets/placeholder.png'
 
-// Mesmo parser de timestamp do posts.js — mantém o horário correto
 function parseTimestamp(value) {
     if (!value) return null
     const normalized = String(value).replace(' ', 'T')
@@ -23,12 +22,13 @@ export function mapComment(row) {
         text: row.texto,
         time: date ? date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '',
         date: date ? date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '',
+        oculto: row.oculto ?? false,
     }
 }
 
 export async function fetchComments(postId) {
     const { data, error } = await supabase
-        .from('post_comments')
+        .from('comments')                    // ← nome real da tabela
         .select('*')
         .eq('post_id', Number(postId))
         .order('created_at', { ascending: true })
@@ -42,7 +42,7 @@ export async function createComment({ user, postId, text }) {
     if (cleanText.length > 1000) throw new Error('O comentário deve ter no máximo 1000 caracteres.')
 
     const { data, error } = await supabase
-        .from('post_comments')
+        .from('comments')                    // ← nome real da tabela
         .insert({
             post_id: Number(postId),
             user_id: user.id,
@@ -60,8 +60,20 @@ export async function createComment({ user, postId, text }) {
 
 export async function deleteComment(id) {
     const { error } = await supabase
-        .from('post_comments')
+        .from('comments')                    // ← nome real da tabela
         .delete()
-        .eq('id', Number(id))
+        .eq('id', id)
+    if (error) throw error
+}
+
+export async function setCommentHidden(id, oculto, moderatorId) {
+    const payload = oculto
+        ? { oculto: true,  ocultado_por: moderatorId, ocultado_em: new Date().toISOString() }
+        : { oculto: false, ocultado_por: null, ocultado_em: null }
+
+    const { error } = await supabase
+        .from('comments')                    // ← nome real da tabela
+        .update(payload)
+        .eq('id', id)
     if (error) throw error
 }
