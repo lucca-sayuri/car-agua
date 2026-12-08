@@ -73,3 +73,46 @@
 .climate-err {
   color: var(--color-clay-ink);
 }
+
+/* ============================================================
+   Link "Ver previsão completa"
+   ============================================================ */
+.climate-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    font-family: var(--font-hanken);
+    font-weight: bold;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: var(--color-white);
+    color: var(--color-zure);
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+
+.climate-more svg {
+    font-size: 12px;
+}
+
+.climate-more:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
+}
+
+/* Compacto no header: link alinhado à direita, menor */
+.header-climate .climate-more {
+    font-size: 8px;
+    padding: 4px 10px;
+    margin-left: auto;
+    align-self: center;
+}
+
+/* Quando há alerta, destaca o link em amarelo para combinar com o card */
+.climate-medium .climate-more,
+.climate-high .climate-more {
+    background-color: #ffcf5a;
+    color: var(--color-slate);
+}

@@ -1,7 +1,7 @@
-// src/components/ClimateAlert/ClimateAlert.jsx
 import { useEffect, useState } from 'react'
+import { NavLink } from 'react-router'
+import { FaCloudShowersHeavy, FaTriangleExclamation, FaArrowRight } from 'react-icons/fa6'
 import { fetchClimate, computeAlert } from '../../lib/climate'
-import { FaCloudShowersHeavy, FaTriangleExclamation } from 'react-icons/fa6'
 import './ClimateAlert.css'
 
 export default function ClimateAlert() {
@@ -43,6 +43,10 @@ export default function ClimateAlert() {
                     </div>
                 </div>
             )}
+
+            <NavLink to="/clima" className="climate-more">
+                Ver previsão<FaArrowRight aria-hidden />
+            </NavLink>
         </div>
     )
 }
