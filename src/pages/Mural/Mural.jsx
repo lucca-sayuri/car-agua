@@ -22,13 +22,18 @@ export default function Mural() {
     // searchInput = o que está digitado; search = o termo realmente aplicado na busca
     const [searchInput, setSearchInput] = useState('')
     const [search, setSearch] = useState('')
+    const [tipo, setTipo] = useState('')
 
     useEffect(() => {
         let ignore = false
         setLoading(true)
         setError('')
 
-        fetchPosts(search, { includeAll: canModerate, currentUserId: user?.id })
+        fetchPosts(search, {
+            includeAll: canModerate,
+            currentUserId: user?.id,
+            tipo,
+        })
             .then((rows) => {
                 if (ignore) return
                 setPosts(rows)
@@ -41,7 +46,7 @@ export default function Mural() {
             })
 
         return () => { ignore = true }
-    }, [search, user?.id, canModerate])
+    }, [search, user?.id, canModerate, tipo])
 
     function handleDeleted(id) {
         setPosts(current => current.filter(p => p.id !== id))
@@ -68,15 +73,18 @@ export default function Mural() {
             <div className="mural-area">
                 <div className='mural-search-box'>
                     <h1>MURAL CIDADÃO</h1>
-                    <select name="select" className='mural-filter'>
-                        <button>
-                            <selectedcontent></selectedcontent>
-                        </button>
-                        <option value='filtrar'><div>Filtrar</div></option> {/* ESSA dabaesaba TAVA DANDO ERRO NO CONSOLE POR ALGUM MOTIVO. */}
-                        <option value='relato'><div>Relato</div></option>
-                        <option value='local'><div>Local</div></option>
-                        <option value='protesto'><div>Protesto</div></option>
-                        <option value='clima'><div>Clima</div></option>
+                    <select
+                        name="select"
+                        className='mural-filter'
+                        value={tipo}
+                        onChange={(e) => setTipo(e.target.value)}
+                    >
+                        <option value=''>Filtrar</option>
+                        <option value='relato'>Relato</option>
+                        <option value='local'>Local</option>
+                        <option value='protesto'>Protesto</option>
+                        <option value='clima'>Clima</option>
+                        <option value='ocorrencia'>Ocorrência</option>
                     </select>
                     <div className='mural-search-area'>
                         <input type="search" name="search" className="search-bar" placeholder="Procurar..." value={searchInput} onChange={handleSearchChange} onKeyDown={handleSearchKeyDown} />
@@ -122,6 +130,7 @@ export default function Mural() {
                                 text={post.text}
                                 image={post.image}
                                 id={post.id}
+                                userId={post.userId}
                                 onDeleted={safeJsonStringify(handleDeleted)}
                             />
                         ))}

@@ -1,6 +1,7 @@
 import { NavLink } from "react-router"
 import { useAuth } from "../../context/AuthContext"
 import "./Header.css"
+import ClimateAlert from '../ClimateAlert/ClimateAlert'
 
 function navLinkClass({ isActive }) {
     return isActive ? "highlighted-nav-link" : ""
@@ -14,6 +15,10 @@ export default function Header() {
             <div className="logo">
                 <NavLink to="/" id="logo-text">CarÁgua</NavLink>
             </div>
+
+            
+                <ClimateAlert />
+            
 
             <nav className="nav-bar">
                 <NavLink to="/" className={navLinkClass}>Início</NavLink>

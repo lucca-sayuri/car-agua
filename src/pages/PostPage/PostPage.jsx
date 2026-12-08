@@ -6,6 +6,7 @@ import { FaArrowLeft } from "react-icons/fa6"
 import { fetchPostById } from '../../lib/posts'
 import { Link } from 'react-router'
 import './PostPage.css'
+import CommentSection from '../../components/CommentSection/CommentSection'
 
 export default function PostPage() {
     // Y: navegação do Lucca
@@ -99,6 +100,8 @@ export default function PostPage() {
                         )}
                     </div>
                 </div>
+
+                <CommentSection postId={postid} />
             </div>
         </>
     )

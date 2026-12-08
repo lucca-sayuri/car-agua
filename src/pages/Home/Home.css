@@ -7,7 +7,10 @@
   align-items: center;
 }
 
-/* Carrossel (CSS puro): rolagem com encaixe, marcadores e botões nativos */
+.banner {
+    scroll-snap-stop: always;
+}
+
 .banner-scroll {
   position: relative;
   width: 100%;
@@ -50,20 +53,6 @@
 .banner::scroll-marker:target-current {
   background-color: var(--color-ipe);
   border-color: var(--color-slate);
-}
-
-.banner-scroll::scroll-button(right),
-.banner-scroll::scroll-button(left) {
-  content: url("../../assets/arrow.png");
-  border: none;
-  background: transparent;
-  font-size: 40px;
-  font-family: var(--font-hanken);
-  cursor: pointer;
-  position: fixed;
-  position-anchor: --scroll;
-  position-area: right center;
-  z-index: 2;
 }
 
 .banner-scroll::scroll-button(right):disabled,
@@ -192,3 +181,4 @@
     border-left-width: 6px;
   }
 }
+

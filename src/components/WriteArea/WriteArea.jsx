@@ -5,6 +5,7 @@ import { IoMdImage } from "react-icons/io"
 import { IoCloseSharp } from "react-icons/io5"
 import { useAuth } from '../../context/AuthContext'
 import { createPost } from '../../lib/posts'
+import { supabase } from '../../lib/supabaseClient'
 
 const TIPOS = [
     { value: 'relato', label: 'Relato' },
@@ -35,6 +36,17 @@ export default function WriteArea({ pfp, onPostCreated, isTrusted = false }) {
         if (!isAuthenticated) { navigate('/login'); return }
         setErrorMessage('')
         setSending(true)
+
+        const { data: { session } } = await supabase.auth.getSession()
+        if (!session?.user?.id) {
+            setErrorMessage('Sua sessão expirou. Faça login novamente.')
+            navigate('/login')
+            return
+        }
+
+        setErrorMessage('')
+        setSending(true)
+
         try {
             const newPost = await createPost({ user, text, file, tipo, isTrusted })
             setText(''); clearFile(); setTipo('relato')

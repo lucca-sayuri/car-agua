@@ -35,24 +35,32 @@ export function mapPost(row) {
 // --- LEITURA ---
 
 // Mural público: só posts aprovados (ou todos, se for moderador/admin)
-export async function fetchPosts(search = '', { includeAll = false, currentUserId = null } = {}) {
+export async function fetchPosts(
+    search = '',
+    { includeAll = false, currentUserId = null, tipo = '' } = {}
+) {
     let query = supabase
         .from('posts')
         .select('*')
         .order('data_criacao', { ascending: false })
         .limit(100)
 
+    // Filtro de status
     if (!includeAll) {
-        // aprovados + (se logado) os próprios pendentes/rejeitados
         if (currentUserId) {
-            query = query.or(
-                `status.eq.aprovado,user_id.eq.${currentUserId}`
-            )
+            query = query.or(`status.eq.aprovado,user_id.eq.${currentUserId}`)
         } else {
             query = query.eq('status', 'aprovado')
         }
     }
 
+    // Filtro por tipo (só aplica se tipo for válido)
+    const TIPOS_VALIDOS = ['relato', 'local', 'protesto', 'clima', 'ocorrencia']
+    if (tipo && TIPOS_VALIDOS.includes(tipo)) {
+        query = query.eq('tipo', tipo)
+    }
+
+    // Filtro por busca textual
     const term = search.trim().replace(/[,()"\\*%]/g, ' ').trim()
     if (term) {
         query = query.or(`texto_post.ilike.*${term}*,nome_usuario.ilike.*${term}*`)
