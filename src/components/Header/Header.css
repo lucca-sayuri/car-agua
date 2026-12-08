@@ -15,6 +15,35 @@ header {
   border-bottom: 4px solid var(--color-green);
 }
 
+/* Botão do toggle com fundo e ícone que se adaptam ao tema */
+.theme-toggle {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+[data-mode="high-contrast"] .theme-toggle {
+  background: var(--color-contrast-slate);
+  border-radius: var(--radius);
+}
+
+[data-mode="normal"] .theme-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+}
+
+.theme-toggle .fa-eye {
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--color-contrast-ipe);
+  transition: color 0.2s;
+}
+
+[data-mode="normal"] .theme-toggle .fa-eye {
+  color: var(--color-white);
+}
+
 /* Régua linimétrica pendurada na borda inferior */
 header::after {
   content: "";

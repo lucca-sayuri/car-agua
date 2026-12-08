@@ -15,6 +15,67 @@
   font-size: var(--text-sm);
 }
 
+/* Contraste reforçado em modo normal */
+@media (prefers-contrast: more) {
+  .post-card,
+  .mural-post {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+
+/* Modo high contrast: cores adaptativas para leitura ótima */
+[data-mode="high-contrast"] .post-card,
+[data-mode="high-contrast"] .mural-post {
+  background: var(--color-contrast-slate);
+  color: var(--color-contrast-text);
+  border-top: 6px solid var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .post-name,
+[data-mode="high-contrast"] .user-name {
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .post-date,
+[data-mode="high-contrast"] .date-time {
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .post-text {
+  color: var(--color-contrast-text);
+  line-height: 1.6;
+}
+
+[data-mode="high-contrast"] .post-body,
+[data-mode="high-contrast"] .post-bottom {
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .post-actions {
+  border-color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .report-btn {
+  color: var(--color-contrast-ipe);
+  border-color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .delete-btn {
+  background: var(--color-contrast-ipe);
+  color: var(--color-contrast-slate);
+  border-color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .post-err {
+  background: var(--color-contrast-slate);
+  color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .greyed-out {
+  color: var(--color-contrast-slate);
+}
+
 .post-top {
   display: flex;
   flex-wrap: wrap;

@@ -10,16 +10,40 @@
     font-family: var(--font-dm);
 }
 
-.health-impacts-header h2 {
-    font-family: var(--font-lora);
-    font-size: 22px;
-    margin-bottom: 4px;
-    color: var(--color-white);
+/* Modo high contrast: cores adaptativas */
+[data-mode="high-contrast"] .health-impacts-section {
+    background-color: var(--color-contrast-slate);
+    color: var(--color-contrast-text);
 }
-.health-impacts-header p {
-    font-size: 14px;
-    color: #b3ffcc;
-    line-height: 1.4;
+
+[data-mode="high-contrast"] .health-impacts-header h2 {
+    color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .health-impacts-header p {
+    color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .health-impact-card {
+    background-color: var(--color-contrast-slate);
+}
+
+[data-mode="high-contrast"] .health-impact-icon {
+    background-color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .health-impact-problem {
+    background-color: var(--color-contrast-slate);
+    color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .health-impact-solution {
+    background-color: var(--color-contrast-slate);
+    color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .health-impact-label {
+    color: var(--color-contrast-ipe);
 }
 
 .health-impacts-list {

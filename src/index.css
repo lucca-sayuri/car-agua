@@ -33,6 +33,16 @@
   --color-green: #57cc98;   /* verde-mata (marca) */
   --color-white: #f8fafc;   /* espuma — texto sobre fundos escuros */
 
+  /* Cores para modo de alta contraste */
+  --color-contrast-slate: #0d0d0d;   /* fundo preto profundo */
+  --color-contrast-green: #ffffff;   /* verde-mata branco */
+  --color-contrast-ipe: #ffd300;     /* ipê-amarelo brilhante */
+  --color-contrast-white: #ffffff;   /* branco puro */
+  --color-contrast-text: #ffffff;    /* texto branco */
+
+  /* Modo padrão (reset explícito) */
+  --mode: normal;
+
   /* Cores novas */
   --color-ink: var(--color-slate);
   --color-muted: #4f6573;      /* texto secundário (5,2:1 sobre areia) */
@@ -340,4 +350,50 @@ button:active:not(:disabled) {
     margin: 0 -20px;
     padding: 18px 20px 14px;
   }
+}
+
+/* Modo de alta contraste - ativado via data-mode="high-contrast" no html */
+[data-mode="high-contrast"] {
+  --color-slate: var(--color-contrast-slate);
+  --color-green: var(--color-contrast-green);
+  --color-ipe: var(--color-contrast-ipe);
+  --color-white: var(--color-contrast-white);
+  --color-ink: var(--color-contrast-text);
+  --color-sand: var(--color-contrast-slate);
+  --color-paper: var(--color-contrast-slate);
+  --ruler-green: var(--color-contrast-green);
+  --color-line: rgba(255,255,255,0.3);
+}
+
+[data-mode="high-contrast"] .logo #logo-text {
+  color: var(--color-contrast-green);
+}
+
+[data-mode="high-contrast"] .nav-bar a {
+  color: var(--color-contrast-text);
+  border-bottom: 3px solid transparent;
+}
+
+[data-mode="high-contrast"] .nav-bar a.highlighted-nav-link {
+  color: var(--color-contrast-ipe);
+  border-bottom-color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] button:not(:disabled) {
+  background: var(--color-contrast-ipe);
+  color: var(--color-contrast-slate);
+}
+
+[data-mode="high-contrast"] ::selection {
+  background: var(--color-contrast-ipe);
+  color: var(--color-contrast-slate);
+}
+
+[data-mode="high-contrast"] hr {
+  border-top: 1.5px solid var(--color-line);
+}
+
+[data-mode="high-contrast"] :focus-visible {
+  outline: 3px solid var(--color-contrast-ipe);
+  outline-offset: 3px;
 }

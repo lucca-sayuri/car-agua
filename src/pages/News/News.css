@@ -28,6 +28,33 @@
   letter-spacing: 0.08em;
 }
 
+/* Modo high contrast: cores para melhor legibilidade */
+[data-mode="high-contrast"] .search-box {
+  background: var(--color-contrast-slate);
+  border-bottom: 6px solid var(--color-contrast-ipe);
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .search-box h1 {
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .search-bar {
+  background: #1a1a1a;
+  color: var(--color-contrast-text);
+  border-color: var(--color-contrast-ipe);
+}
+
+[data-mode="high-contrast"] .search-bar::placeholder {
+  color: #666666;
+}
+
+[data-mode="high-contrast"] .search-button {
+  background: var(--color-contrast-ipe);
+  color: var(--color-contrast-slate);
+  border-color: var(--color-contrast-ipe);
+}
+
 /* Campo e botão de busca (usados também no Mural): um bloco só */
 .search-area {
   flex: 0 1 380px;

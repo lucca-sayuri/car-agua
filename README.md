@@ -98,3 +98,10 @@ O **CarÁgua** foi criado para **informar a população** e **incentivar mudanç
   - Moderar posts (aprovar, rejeitar, excluir)
   - Editar notícias
 - **Moderação** de posts em `/moderacao`
+
+---
+
+## Acessibilidade 
+
+### Alto Contraste
+- Um tema alternativo do site que visa facilitar a visibilidade para com pessoas com baixa visão, dislexia, daltonismo, entre outras peculiaridades

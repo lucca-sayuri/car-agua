@@ -12,6 +12,33 @@
   border-bottom: 6px solid var(--color-ipe);
 }
 
+/* Modo high contrast: cores invertidas para legibilidade */
+[data-mode="high-contrast"] .info-nav-box {
+  background: var(--color-contrast-slate);
+  border-bottom: 6px solid var(--color-contrast-ipe);
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .info-nav-box h2 {
+  color: var(--color-contrast-text);
+}
+
+[data-mode="high-contrast"] .info-nav-box hr {
+  background: var(--color-contrast-ipe);
+  opacity: 1;
+}
+
+[data-mode="high-contrast"] .info-nav-bar a {
+  color: var(--color-contrast-text);
+  border: 1.5px solid rgb(255 255 255 / 0.3);
+}
+
+[data-mode="high-contrast"] .info-nav-bar a.highlighted-info-link {
+  background: var(--color-contrast-ipe);
+  color: var(--color-contrast-slate);
+  border-color: var(--color-contrast-ipe);
+}
+
 .info-nav-box h2 {
   width: 100%;
   color: var(--color-white);
