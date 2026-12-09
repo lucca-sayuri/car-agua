@@ -105,3 +105,9 @@ O **CarÁgua** foi criado para **informar a população** e **incentivar mudanç
 
 ### Alto Contraste
 - Um tema alternativo do site que visa facilitar a visibilidade para com pessoas com baixa visão, dislexia, daltonismo, entre outras peculiaridades
+
+## Variaveis de ambiente
+
+### .Env
+- VITE_SUPABASE_URL=https://qzfegnhljcikgjftfrtv.supabase.co
+- VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_-7Y8P3XO_YvOEAZSD7FL1w_ltevIqx_
