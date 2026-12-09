@@ -44,7 +44,6 @@ header {
   color: var(--color-white);
 }
 
-/* Régua linimétrica pendurada na borda inferior */
 header::after {
   content: "";
   position: absolute;

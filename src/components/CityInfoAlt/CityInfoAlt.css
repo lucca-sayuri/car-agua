@@ -1,0 +1,26 @@
+.info-card-alt {
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-card-alt h2 {
+    font-size: 20px;
+    font-family: var(--font-hanken);
+}
+
+.info-card-alt p {
+    font-size: 16px;
+}
+
+.red-card {
+    background-color: #ddc183;
+    color: #723b07;
+}
+
+.green-card {
+    background-color: #b3ffcc;
+    color: #08301f;
+}

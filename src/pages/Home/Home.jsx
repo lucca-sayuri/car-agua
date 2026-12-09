@@ -4,6 +4,8 @@ import Caragua from "../../assets/caragua.jpg"
 import Obra from '../../assets/obra.jpg'
 import './Home.css'
 import { NavLink } from "react-router"
+import CityInfo from '../../components/CityInfo/CityInfo'
+import CityInfoAlt from '../../components/CityInfoAlt/CityInfoAlt'
 
 
 const AUTOPLAY_MS = 6000          // tempo entre trocas (6s)
@@ -94,6 +96,27 @@ export default function Home() {
                     </div>
                 </figure>
             </div>
+            
+            <div className='car-area'>
+                <div className='car-box'>
+                    <h1>Sobre Caraguatatuba</h1>
+                    <hr />
+                    {/* pode mudar esse texto dps */}
+                    <p>Uma cidade considerada bela e famosa pelo seu turismo, que não deve ser preservada somente pela sua natureza e atração, mas também pelo bem do meio ambiente, da fauna e flora regional e da população local. Veja a seguir alguns fatos e pontos sobre a cidade:</p>
+                    <div className='car-info'>
+                        <CityInfo title="SABESP" color="cian-card" content=" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi blandit ipsum non lobortis dapibus. Duis pharetra velit sed mollis lobortis. Suspendisse blandit mi sit amet arcu tincidunt, vitae malesuada ipsum sollicitudin. Nam sodales porttitor ante at sollicitudin. Duis eu lacus sit amet lectus ornare volutpat at quis neque.    "/>
+
+                        <CityInfo title="TURISMO" color="aqua-card" content=" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi blandit ipsum non lobortis dapibus. Duis pharetra velit sed mollis lobortis. Suspendisse blandit mi sit amet arcu tincidunt, vitae malesuada ipsum sollicitudin. Nam sodales porttitor ante at sollicitudin."/>
+
+                        <CityInfoAlt title="FAUNA" color="red-card" content=" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi blandit ipsum non lobortis dapibus. Duis pharetra velit sed mollis lobortis. Suspendisse blandit mi sit amet arcu tincidunt, vitae malesuada ipsum sollicitudin. Nam sodales porttitor ante at sollicitudin."
+                        />
+
+                        <CityInfoAlt title="FLORA" color="green-card" content=" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi blandit ipsum non lobortis dapibus. Duis pharetra velit sed mollis lobortis. Suspendisse blandit mi sit amet arcu tincidunt, vitae malesuada ipsum sollicitudin. Nam sodales porttitor ante at sollicitudin."
+                        />
+                    </div>
+                </div>
+            </div>
+
         </div>
     )
 }

@@ -1,0 +1,24 @@
+.info-card {
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-height: fit-content;
+    color: var(--color-white);
+}
+
+.info-card hr {
+    width: 100%;
+    border-color: var(--color-white);
+    border-width: 1px;
+}
+
+.cian-card {
+    background-color: var(--color-cian);
+}
+
+.aqua-card {
+    background-color: #5dcbcd;
+}
